@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>हॉटेल आस्वाद - चव मैत्रीची.! | Digital Menu</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Client-side QR Code Generator -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0f0e0d',
+            charcoal: '#191715',
+            surface: '#221f1c',
+            gold: '#d4af37',
+            'gold-light': '#f1d46e',
+            crimson: '#8b1e24',
+            cream: '#f7f1e3',
+            muted: '#a89f91',
+            'royal-light': '#fbf6ec',
+            'royal-card': '#fffdf7',
+            'royal-border': '#e3d3b1',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+            serif: ['Cinzel', 'Noto Sans Devanagari', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    .animate-slide-up { animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeUp 0.3s ease forwards; }
+
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+    .animate-marquee:hover { animation-play-state: paused; }
+
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #f7e199 0%, #d4af37 50%, #aa8520 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    @keyframes micPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.6); }
+      50% { box-shadow: 0 0 0 8px rgba(212, 175, 55, 0); }
+    }
+    .mic-listening {
+      animation: micPulse 1.2s infinite;
+      color: #ef4444 !important;
+    }
+  </style>
+</head>
+<body class="bg-royal-light text-stone-900 dark:bg-obsidian dark:text-cream font-sans antialiased min-h-screen pb-32 selection:bg-gold selection:text-obsidian transition-colors duration-300">
+
+  <!-- Today's Special / Seafood APS Marquee Ticker -->
+  <div class="bg-crimson text-cream border-b border-gold/40 overflow-hidden py-1.5 text-xs font-medium">
+    <div id="specialTickerTrack" class="animate-marquee whitespace-nowrap flex items-center gap-8"></div>
+  </div>
+
+  <!-- Sticky Royal Header -->
+  <header class="sticky top-0 z-40 bg-royal-light/95 dark:bg-obsidian/95 backdrop-blur-md border-b border-royal-border dark:border-gold/25 shadow-md dark:shadow-black/50 transition-colors">
+    <div class="max-w-3xl mx-auto px-4 pt-3 pb-2.5">
+      <!-- Top Row: Brand Name & Action Controls -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <h1 id="brandTitle" class="text-xl sm:text-2xl font-bold tracking-wide text-crimson dark:text-gold-gradient leading-tight truncate">
+            हॉटेल आस्वाद
+          </h1>
+          <p class="text-[11px] sm:text-xs text-stone-600 dark:text-cream/80 font-medium flex items-center gap-1.5 truncate">
+            <span id="brandTagline">चव मैत्रीची.!</span>
+            <span class="text-gold">•</span>
+            <span id="brandSub" class="uppercase tracking-wider text-stone-500 dark:text-muted">Veg &amp; Non-Veg</span>
+          </p>
+        </div>
+
+        <!-- Compact Header Controls -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="langToggleBtn"
+                  class="px-2.5 py-1.5 rounded-full text-[11px] font-bold border border-gold/50 bg-royal-card dark:bg-charcoal text-crimson dark:text-gold hover:bg-gold hover:text-obsidian transition shadow-sm"
+                  title="Switch Language">
+            मराठी
+          </button>
+          <button id="openHistoryBtn"
+                  class="w-8 h-8 rounded-full border border-royal-border dark:border-gold/30 bg-royal-card dark:bg-charcoal text-stone-700 dark:text-gold flex items-center justify-center hover:border-gold transition shadow-sm"
+                  aria-label="Order History" title="Order History">
+            <i class="fa-solid fa-clock-rotate-left text-xs"></i>
+          </button>
+          <button id="themeToggleBtn"
+                  class="w-8 h-8 rounded-full border border-royal-border dark:border-gold/30 bg-royal-card dark:bg-charcoal text-stone-700 dark:text-gold flex items-center justify-center hover:border-gold transition shadow-sm"
+                  aria-label="Toggle theme" title="Toggle Dark/Light Mode">
+            <i id="themeIcon" class="fa-solid fa-sun text-xs"></i>
+          </button>
+          <button id="openQrBtn"
+                  class="w-8 h-8 rounded-full border border-royal-border dark:border-gold/30 bg-royal-card dark:bg-charcoal text-stone-700 dark:text-gold flex items-center justify-center hover:border-gold transition shadow-sm"
+                  aria-label="QR Code" title="Table QR Code">
+            <i class="fa-solid fa-qrcode text-xs"></i>
+          </button>
+          <button id="openAdminBtn"
+                  class="w-8 h-8 rounded-full border border-royal-border dark:border-gold/30 bg-royal-card dark:bg-charcoal text-stone-500 dark:text-muted hover:text-gold flex items-center justify-center hover:border-gold transition shadow-sm"
+                  aria-label="Admin Mode" title="Admin Panel">
+            <i class="fa-solid fa-lock text-[11px]"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Bar (with Voice Search) & Diet Filter Pills -->
+      <div class="mt-2.5 flex flex-col sm:flex-row gap-2">
+        <div class="relative flex-1">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 dark:text-muted text-sm"></i>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search dish / डिश शोधा..."
+            class="w-full bg-royal-card dark:bg-charcoal border border-royal-border dark:border-gold/25 focus:border-gold rounded-full pl-9 pr-16 py-2 text-sm text-stone-900 dark:text-cream placeholder:text-stone-400 dark:placeholder:text-muted/70 outline-none transition"
+          />
+          <button id="clearSearchBtn" aria-label="Clear search" class="hidden absolute right-10 top-1/2 -translate-y-1/2 text-stone-400 dark:text-muted hover:text-gold text-sm p-1">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+          <button id="voiceSearchBtn" aria-label="Voice search" title="Voice Search" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full flex items-center justify-center text-stone-500 dark:text-gold/80 hover:text-gold transition">
+            <i class="fa-solid fa-microphone text-xs"></i>
+          </button>
+        </div>
+
+        <!-- Diet Filter Pills: All, Veg, Non-Veg, Egg -->
+        <div class="flex items-center gap-1 bg-royal-card dark:bg-charcoal p-1 rounded-full border border-royal-border dark:border-gold/20 self-start sm:self-auto overflow-x-auto no-scrollbar max-w-full">
+          <button data-diet="all" id="dietAllBtn" class="diet-btn px-3 py-1 rounded-full text-xs font-semibold transition bg-gold text-obsidian shadow shrink-0">All</button>
+          <button data-diet="veg" id="dietVegBtn" class="diet-btn flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold transition text-stone-700 dark:text-cream/80 shrink-0">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>Veg</span>
+          </button>
+          <button data-diet="nonveg" id="dietNonVegBtn" class="diet-btn flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold transition text-stone-700 dark:text-cream/80 shrink-0">
+            <span class="w-2 h-2 rounded-full bg-red-500"></span><span>Non-Veg</span>
+          </button>
+          <button data-diet="egg" id="dietEggBtn" class="diet-btn flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold transition text-stone-700 dark:text-cream/80 shrink-0">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span><span>Egg</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scrollable Category Tabs -->
+    <div class="border-t border-royal-border/70 dark:border-gold/10 bg-stone-100/80 dark:bg-charcoal/80">
+      <div id="categoryTabs" class="max-w-3xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+    </div>
+  </header>
+
+  <!-- Sticky Active Table Banner -->
+  <div id="activeTableBanner" class="hidden sticky top-[118px] sm:top-[122px] z-30 bg-gradient-to-r from-gold via-gold-light to-gold text-obsidian border-b border-obsidian/20 shadow-md">
+    <div class="max-w-3xl mx-auto px-4 py-1.5 flex items-center justify-between gap-2 text-xs font-bold">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="w-6 h-6 rounded-full bg-obsidian text-gold flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-chair text-[10px]"></i>
+        </span>
+        <span id="activeTableBannerText" class="truncate">Table No. 1 • Dine-In</span>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="switchTableBannerBtn" class="px-2.5 py-1 rounded-full bg-obsidian/10 hover:bg-obsidian/20 text-obsidian text-[11px] font-bold transition">Switch</button>
+        <button id="clearTableBannerBtn" class="px-2 py-1 rounded-full bg-obsidian text-gold hover:bg-crimson hover:text-cream text-[11px] font-bold transition" title="Clear Table">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="max-w-3xl mx-auto px-4 pt-4 pb-10">
+    <!-- Quick Info Banner -->
+    <div class="mb-4 rounded-2xl bg-gradient-to-r from-crimson/15 via-royal-card to-royal-card dark:from-crimson/35 dark:via-charcoal dark:to-charcoal border border-royal-border dark:border-gold/25 p-3.5 flex items-center justify-between gap-3 shadow-sm">
+      <div class="text-xs sm:text-sm leading-snug">
+        <span id="bannerTitle" class="text-crimson dark:text-gold font-bold">Fresh &amp; Authentic Taste</span><br />
+        <span id="bannerAddress" class="text-stone-600 dark:text-muted text-[11px] sm:text-xs">At. Kon, Post. Ajivali, Tal. Panvel, Dist. Raigad</span>
+      </div>
+      <div class="flex flex-col items-end gap-1.5 shrink-0">
+        <div id="tableIndicatorBadge" class="hidden inline-flex items-center gap-1 text-[10px] font-bold bg-gold text-obsidian px-2 py-0.5 rounded-full">
+          <i class="fa-solid fa-chair"></i>
+          <span id="tableIndicatorText">Table 1</span>
+        </div>
+        <div class="inline-flex items-center gap-1 text-[11px] font-medium bg-white/80 dark:bg-obsidian/70 border border-royal-border dark:border-gold/25 px-2.5 py-0.5 rounded-full text-crimson dark:text-gold">
+          <i class="fa-brands fa-whatsapp text-emerald-500"></i>
+          <span id="fastOrderBadge">Fast Order</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Category Heading & Count -->
+    <div class="flex items-center justify-between mb-3 px-1">
+      <h2 id="activeCategoryHeading" class="text-sm font-bold text-crimson dark:text-gold uppercase tracking-wider">All Menu Items</h2>
+      <span id="itemCountBadge" class="text-xs text-stone-500 dark:text-muted">0 dishes</span>
+    </div>
+
+    <!-- Menu Container -->
+    <div id="menuContainer" class="space-y-6"></div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-16 px-4">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-royal-card dark:bg-charcoal border border-royal-border dark:border-gold/25 flex items-center justify-center text-gold text-2xl">
+        <i class="fa-solid fa-utensils"></i>
+      </div>
+      <p id="emptyTitle" class="text-base font-semibold">No dishes found</p>
+      <p id="emptySub" class="text-xs text-stone-500 dark:text-muted mt-1">Try changing your search or filter.</p>
+      <button id="resetFiltersBtn" class="mt-4 px-5 py-2 rounded-full bg-gold text-obsidian text-xs font-bold hover:bg-gold-light transition">Show All Dishes</button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-3xl mx-auto px-4 pt-8 pb-8 border-t border-royal-border dark:border-gold/20 text-center">
+    <div id="footerBrand" class="font-bold text-lg text-crimson dark:text-gold-gradient">हॉटेल आस्वाद - चव मैत्रीची.!</div>
+    <p class="text-xs text-stone-600 dark:text-cream/80 mt-1">VEG &amp; NON-VEG RESTAURANT</p>
+    <p class="text-xs text-stone-500 dark:text-muted mt-2 leading-relaxed">At. Kon, Post. Ajivali, Tal. Panvel, Dist. Raigad - 410221</p>
+
+    <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+      <a href="tel:9226521119" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-royal-card dark:bg-charcoal border border-gold/40 text-xs font-semibold text-crimson dark:text-gold hover:bg-gold hover:text-obsidian transition">
+        <i class="fa-solid fa-phone"></i><span>Ph: 9226521119</span>
+      </a>
+      <a href="https://wa.me/919226521119" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-700 hover:bg-emerald-600 text-xs font-semibold text-white transition">
+        <i class="fa-brands fa-whatsapp text-sm"></i><span id="footerWaBtn">Chat on WhatsApp</span>
+      </a>
+      <button id="openFeedbackBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold text-obsidian text-xs font-bold hover:bg-gold-light transition shadow">
+        <i class="fa-solid fa-star"></i><span id="footerReviewBtn">Give Feedback / 5-Star Review</span>
+      </button>
+    </div>
+
+    <p id="footerNote" class="text-[11px] text-stone-500 dark:text-muted/70 mt-5">
+      * Seafood &amp; Fish Thali priced APS (As Per Size). Coldrinks priced at MRP.
+    </p>
+  </footer>
+
+  <!-- Floating Call Button -->
+  <a id="floatingCallBtn" href="tel:9226521119"
+     class="fixed right-4 bottom-24 z-30 w-12 h-12 rounded-full bg-crimson text-gold border-2 border-gold shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition"
+     title="Call Hotel Aswad: 9226521119" aria-label="Call Hotel Aswad">
+    <i class="fa-solid fa-phone text-base"></i>
+  </a>
+
+  <!-- Sticky Bottom Cart Bar -->
+  <div id="cartBar" class="hidden fixed bottom-0 inset-x-0 z-40 p-3 bg-gradient-to-t from-royal-light via-royal-light/95 dark:from-obsidian dark:via-obsidian/95 to-transparent pointer-events-none">
+    <div class="max-w-3xl mx-auto pointer-events-auto">
+      <button id="openCartBtn" class="w-full flex items-center justify-between bg-gradient-to-r from-crimson to-[#6e161b] hover:from-[#9d232a] hover:to-[#7a191f] border border-gold/60 rounded-2xl px-4 py-3 shadow-2xl shadow-black/50 active:scale-[0.99] transition">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gold text-obsidian font-bold flex items-center justify-center text-sm shadow" id="cartBarCount">0</div>
+          <div class="text-left">
+            <div id="cartBarLabel" class="text-xs text-cream/85 font-medium">Your Order</div>
+            <div class="text-sm font-bold text-gold" id="cartBarTotal">₹0</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 text-sm font-semibold text-cream">
+          <span id="cartBarCta">View Cart</span>
+          <i class="fa-solid fa-chevron-up text-xs text-gold"></i>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- Cart Slide-Up Drawer Modal -->
+  <div id="cartModal" class="hidden fixed inset-0 z-50 flex items-end justify-center bg-black/75 backdrop-blur-sm modal-backdrop">
+    <div class="w-full max-w-3xl bg-royal-card dark:bg-charcoal border-t-2 border-gold rounded-t-3xl max-h-[90vh] flex flex-col animate-slide-up shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-royal-border dark:border-gold/20 shrink-0">
+        <div>
+          <h3 id="cartModalTitle" class="text-lg font-bold text-crimson dark:text-gold">Your Order</h3>
+          <p class="text-xs text-stone-500 dark:text-muted">हॉटेल आस्वाद - चव मैत्रीची.!</p>
+        </div>
+        <button id="closeCartBtn" class="w-9 h-9 rounded-full bg-stone-200 dark:bg-surface border border-royal-border dark:border-gold/25 flex items-center justify-center hover:text-gold transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="overflow-y-auto px-5 py-4 space-y-4 flex-1">
+        <div id="cartItemsList" class="space-y-2.5"></div>
+
+        <!-- Bill Summary with Optional GST -->
+        <div class="rounded-2xl bg-stone-100 dark:bg-obsidian/70 border border-royal-border dark:border-gold/20 p-3.5 text-sm space-y-1.5">
+          <div class="flex items-center justify-between text-xs text-stone-600 dark:text-cream/80">
+            <span id="subtotalLabel">Subtotal (Fixed Price Items)</span>
+            <span id="cartSubtotal" class="font-semibold">₹0</span>
+          </div>
+          <div id="gstRow" class="hidden flex items-center justify-between text-xs text-stone-600 dark:text-cream/80">
+            <span id="gstLabel">GST (5%)</span>
+            <span id="cartGstAmount" class="font-semibold">₹0</span>
+          </div>
+          <div class="flex items-center justify-between pt-1.5 border-t border-royal-border dark:border-gold/15">
+            <span id="grandTotalLabel" class="font-bold text-stone-900 dark:text-cream">Grand Total</span>
+            <span id="cartGrandTotal" class="font-bold text-crimson dark:text-gold text-base">₹0</span>
+          </div>
+          <p id="cartVariableNote" class="hidden text-[11px] text-amber-700 dark:text-amber-300/90 mt-1"></p>
+        </div>
+
+        <!-- Order Type Selector -->
+        <div>
+          <label id="orderTypeLabel" class="block text-xs font-bold text-crimson dark:text-gold uppercase tracking-wider mb-2">Order Type</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button data-order-type="Dine-in" id="typeDineIn" class="order-type-btn py-2.5 px-2 rounded-xl text-xs font-semibold border transition bg-gold text-obsidian border-gold">
+              <i class="fa-solid fa-utensils block mb-1"></i><span>Dine-in</span>
+            </button>
+            <button data-order-type="Takeaway" id="typeTakeaway" class="order-type-btn py-2.5 px-2 rounded-xl text-xs font-semibold border transition bg-royal-light dark:bg-surface border-royal-border dark:border-gold/25">
+              <i class="fa-solid fa-bag-shopping block mb-1"></i><span>Takeaway</span>
+            </button>
+            <button data-order-type="Home Delivery" id="typeDelivery" class="order-type-btn py-2.5 px-2 rounded-xl text-xs font-semibold border transition bg-royal-light dark:bg-surface border-royal-border dark:border-gold/25">
+              <i class="fa-solid fa-motorcycle block mb-1"></i><span>Delivery</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Table Selector (for Dine-in) -->
+        <div id="tableSelectWrap">
+          <label id="tableSelectLabel" for="tableNumberSelect" class="block text-xs font-medium mb-1">Table No.</label>
+          <select id="tableNumberSelect" class="w-full bg-royal-light dark:bg-obsidian border border-royal-border dark:border-gold/25 focus:border-gold rounded-xl px-3.5 py-2.5 text-sm outline-none transition"></select>
+        </div>
+
+        <!-- Customer Details -->
+        <div class="space-y-3 pb-2">
+          <div>
+            <label id="nameLabel" for="customerName" class="block text-xs font-medium mb-1">Your Name</label>
+            <input id="customerName" type="text" placeholder="Enter your name" class="w-full bg-royal-light dark:bg-obsidian border border-royal-border dark:border-gold/25 focus:border-gold rounded-xl px-3.5 py-2.5 text-sm outline-none transition" />
+          </div>
+          <div id="detailInputWrap" class="hidden">
+            <label id="detailLabel" for="customerDetail" class="block text-xs font-medium mb-1">Address / Time</label>
+            <input id="customerDetail" type="text" placeholder="" class="w-full bg-royal-light dark:bg-obsidian border border-royal-border dark:border-gold/25 focus:border-gold rounded-xl px-3.5 py-2.5 text-sm outline-none transition" />
+          </div>
+          <div>
+            <label id="noteLabel" for="customerNote" class="block text-xs font-medium mb-1">Cooking Instructions (Optional)</label>
+            <input id="customerNote" type="text" placeholder="e.g. Less spicy, extra onion..." class="w-full bg-royal-light dark:bg-obsidian border border-royal-border dark:border-gold/25 focus:border-gold rounded-xl px-3.5 py-2.5 text-sm outline-none transition" />
+          </div>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 border-t border-royal-border dark:border-gold/20 bg-stone-100 dark:bg-obsidian/90 shrink-0 flex items-center gap-3">
+        <button id="clearCartBtn" class="px-4 py-3 rounded-xl bg-royal-card dark:bg-surface border border-royal-border dark:border-gold/25 text-xs font-semibold text-stone-500 dark:text-muted hover:text-red-500 transition">Clear</button>
+        <button id="whatsappOrderBtn" class="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-bold text-sm shadow-lg transition">
+          <i class="fa-brands fa-whatsapp text-lg"></i><span id="waOrderBtnText">Order on WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order History Modal -->
+  <div id="historyModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm modal-backdrop">
+    <div class="w-full max-w-md bg-royal-card dark:bg-charcoal border-t-2 sm:border border-gold/50 rounded-t-3xl sm:rounded-3xl max-h-[85vh] flex flex-col animate-slide-up shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-royal-border dark:border-gold/20">
+        <h3 id="historyModalTitle" class="text-base font-bold text-crimson dark:text-gold flex items-center gap-2">
+          <i class="fa-solid fa-clock-rotate-left"></i><span>Order History</span>
+        </h3>
+        <button id="closeHistoryBtn" class="w-8 h-8 rounded-full bg-stone-200 dark:bg-surface flex items-center justify-center hover:text-gold">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="historyList" class="overflow-y-auto px-5 py-4 space-y-3 flex-1"></div>
+      <div class="px-5 py-3 border-t border-royal-border dark:border-gold/20 flex justify-end">
+        <button id="clearHistoryBtn" class="text-xs text-red-500 hover:underline font-semibold">Clear History</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR Code Modal -->
+  <div id="qrModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm modal-backdrop">
+    <div class="w-full max-w-sm bg-royal-card dark:bg-charcoal border border-gold/50 rounded-3xl p-5 shadow-2xl animate-fade-up text-center max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="qrModalTitle" class="text-base font-bold text-crimson dark:text-gold">Table QR Code</h3>
+        <button id="closeQrBtn" class="w-8 h-8 rounded-full bg-stone-200 dark:bg-surface flex items-center justify-center hover:text-gold">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="mb-3 text-left">
+        <label id="qrBaseUrlLabel" for="qrBaseUrlInput" class="block text-[11px] font-semibold text-stone-600 dark:text-cream/80 mb-1">Live Hosted Base URL</label>
+        <input id="qrBaseUrlInput" type="url" placeholder="https://your-site.netlify.app/" class="w-full bg-royal-light dark:bg-obsidian border border-royal-border dark:border-gold/30 focus:border-gold rounded-xl px-3 py-2 text-xs outline-none" />
+        <p id="qrLocalWarning" class="hidden text-[10px] text-amber-700 dark:text-amber-300 mt-1 leading-snug">
+          <i class="fa-solid fa-circle-info"></i> Local/preview URL detected. Enter your live hosted URL before printing QR codes.
+        </p>
+      </div>
+
+      <div class="mb-3 text-left">
+        <label id="qrTableLabel" class="block text-[11px] font-semibold text-stone-600 dark:text-cream/80 mb-1">Select Table to generate QR</label>
+        <select id="qrTableSelect" class="w-full bg-royal-light dark:bg-obsidian border border-royal-border dark:border-gold/30 rounded-xl px-3 py-2 text-sm outline-none"></select>
+      </div>
+
+      <div class="bg-white p-3 rounded-2xl inline-flex items-center justify-center border-2 border-gold shadow-inner my-2 min-w-[180px] min-h-[180px]">
+        <div id="qrCanvasContainer"></div>
+      </div>
+      <p id="qrLinkPreview" class="text-[11px] text-stone-500 dark:text-muted break-all mt-1 px-2"></p>
+
+      <div class="mt-4 flex flex-col gap-2">
+        <button id="simulateScanBtn" class="w-full py-2.5 rounded-xl bg-crimson hover:bg-crimson/90 text-cream font-bold text-xs border border-gold/40 transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-qrcode"></i><span id="simulateScanText">Simulate Scan</span>
+        </button>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="downloadQrBtn" class="py-2.5 rounded-xl bg-surface dark:bg-obsidian text-gold border border-gold/40 font-bold text-xs hover:bg-gold hover:text-obsidian transition flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-download"></i><span id="downloadQrText">Download PNG</span>
+          </button>
+          <button id="copyQrLinkBtn" class="py-2.5 rounded-xl bg-gold text-obsidian font-bold text-xs hover:bg-gold-light transition flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-copy"></i><span id="copyQrLinkText">Copy Link</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin PIN Modal -->
+  <div id="adminPinModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm modal-backdrop">
+    <div class="w-full max-w-xs bg-royal-card dark:bg-charcoal border border-gold/50 rounded-3xl p-5 shadow-2xl animate-fade-up text-center">
+      <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center text-gold text-lg">
+        <i class="fa-solid fa-lock"></i>
+      </div>
+      <h3 class="text-base font-bold text-crimson dark:text-gold">Admin Login</h3>
+      <p id="adminPinLabel" class="text-[11px] text-stone-500 dark:text-muted mt-0.5 mb-4">Enter PIN</p>
+      <input id="adminPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••"
+             class="w-full text-center tracking-[0.5em] text-lg font-bold bg-royal-light dark:bg-obsidian border border-royal-border dark:border-gold/30 focus:border-gold rounded-xl px-4 py-2.5 outline-none" />
+      <p id="adminPinError" class="hidden text-xs text-red-500 font-semibold mt-2">Invalid PIN</p>
+      <div class="mt-4 flex items-center gap-2">
+        <button id="cancelAdminPinBtn" class="flex-1 py-2.5 rounded-xl bg-stone-200 dark:bg-surface text-xs font-semibold hover:text-gold transition">Cancel</button>
+        <button id="submitAdminPinBtn" class="flex-1 py-2.5 rounded-xl bg-gold text-obsidian text-xs font-bold hover:bg-gold-light transition">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Panel Modal -->
+  <div id="adminPanelModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm modal-backdrop">
+    <div class="w-full max-w-2xl bg-royal-card dark:bg-charcoal border-t-2 sm:border border-gold/50 rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col animate-slide-up shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-royal-border dark:border-gold/20 shrink-0">
+        <div>
+          <h3 class="text-base font-bold text-crimson dark:text-gold flex items-center gap-2">
+            <i class="fa-solid fa-crown"></i><span>Hotel Aswad Admin Panel</span>
+          </h3>
+          <p class="text-[11px] text-stone-500 dark:text-muted">Live updates saved automatically to this device</p>
+        </div>
+        <button id="closeAdminPanelBtn" class="w-8 h-8 rounded-full bg-stone-200 dark:bg-surface flex items-center justify-center hover:text-gold">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="overflow-y-auto px-5 py-4 space-y-5 flex-1">
+        <!-- Hotel Aswad 2.0: local business dashboard -->
+        <section class="rounded-2xl border border-gold/40 bg-royal-light dark:bg-obsidian p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2"><div><p class="text-[10px] uppercase tracking-widest text-stone-500 dark:text-muted">Hotel Aswad 2.0</p><h4 class="text-sm font-extrabold text-crimson dark:text-gold">Business Dashboard</h4></div><button id="aswadExportBtn" class="rounded-lg bg-gold px-3 py-2 text-[11px] font-bold text-obsidian"><i class="fa-solid fa-file-csv mr-1"></i> Export CSV</button></div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div class="rounded-xl bg-white dark:bg-charcoal p-3"><p class="text-[10px] text-stone-500 dark:text-muted">Saved orders</p><b id="aswadOrderCount" class="text-xl text-crimson dark:text-gold">0</b></div>
+            <div class="rounded-xl bg-white dark:bg-charcoal p-3"><p class="text-[10px] text-stone-500 dark:text-muted">Recorded sales</p><b id="aswadSales" class="text-xl text-crimson dark:text-gold">₹0</b></div>
+            <div class="rounded-xl bg-white dark:bg-charcoal p-3"><p class="text-[10px] text-stone-500 dark:text-muted">Average order</p><b id="aswadAverage" class="text-xl text-crimson dark:text-gold">₹0</b></div>
+            <div class="rounded-xl bg-white dark:bg-charcoal p-3"><p class="text-[10px] text-stone-500 dark:text-muted">Stock alerts</p><b id="aswadStockCount" class="text-xl text-crimson dark:text-gold">0</b></div>
+          </div>
+          <div class="flex flex-wrap gap-2"><button id="aswadBackupBtn" class="rounded-lg border border-gold/50 px-3 py-2 text-[11px] font-bold">Download Backup</button><button id="aswadRestoreBtn" class="rounded-lg border border-gold/50 px-3 py-2 text-[11px] font-bold">Restore Backup</button><input id="aswadRestoreFile" type="file" accept="application/json,.json" class="hidden" /></div>
+          <p class="text-[10px] leading-relaxed text-stone-500 dark:text-muted">Local-device report only. WhatsApp orders are recorded as order intents, not confirmed paid sales. Cloud sync, live multi-device orders and payment gateway require a secure backend.</p>
+        </section>
+        <!-- GST Configuration -->
+        <div class="flex items-center justify-between bg-royal-light dark:bg-obsidian border border-royal-border dark:border-gold/25 rounded-2xl p-3.5">
+          <div>
+            <div class="text-xs font-bold text-crimson dark:text-gold uppercase tracking-wider">GST Tax Setting</div>
+            <div class="text-[11px] text-stone-500 dark:text-muted">Include GST in Cart &amp; WhatsApp Bill</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button data-gst="0" class="gst-toggle-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition">0%</button>
+            <button data-gst="5" class="gst-toggle-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition">5%</button>
+          </div>
+        </div>
+
+        <!-- Today's Special Ticker Editor -->
+        <div class="space-y-2">
+          <label class="block text-xs font-bold text-crimson dark:text-gold uppercase tracking-wider">Today's Special Ticker / आजचे स्पेशल</label>
+          <textarea id="adminTickerInput" rows="2" class="w-full bg-royal-light dark:bg-obsidian border border-royal-border dark:border-gold/30 focus:border-gold rounded-xl p-3 text-xs outline-none"></textarea>
+          <button id="saveTickerBtn" class="px-4 py-1.5 rounded-lg bg-gold text-obsidian text-xs font-bold hover:bg-gold-light">Save Ticker Text</button>
+        </div>
+
+        <!-- Seafood / APS Live Price Manager -->
+        <div class="space-y-2">
+          <label class="block text-xs font-bold text-crimson dark:text-gold uppercase tracking-wider">Live Seafood / APS Rates</label>
+          <div id="adminApsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </div>
+
+        <!-- Stock Manager -->
+        <div class="space-y-2">
+          <label class="block text-xs font-bold text-crimson dark:text-gold uppercase tracking-wider">Stock Availability (In / Out of Stock)</label>
+          <input id="adminStockSearch" type="text" placeholder="Search dish to toggle stock..." class="w-full bg-royal-light dark:bg-obsidian border border-royal-border dark:border-gold/30 focus:border-gold rounded-xl px-3 py-2 text-xs outline-none" />
+          <div id="adminStockList" class="space-y-1.5 max-h-56 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <div class="px-5 py-3 border-t border-royal-border dark:border-gold/20 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-3">
+          <button id="adminExportBtn" class="text-xs text-crimson dark:text-gold hover:underline font-semibold"><i class="fa-solid fa-download mr-1"></i>Export JSON</button>
+          <button id="adminResetAllBtn" class="text-xs text-red-500 hover:underline font-semibold">Reset Defaults</button>
+        </div>
+        <button id="adminDoneBtn" class="px-5 py-2 rounded-xl bg-gold text-obsidian text-xs font-bold">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feedback & Google Review Modal -->
+  <div id="feedbackModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm modal-backdrop">
+    <div class="w-full max-w-sm bg-royal-card dark:bg-charcoal border border-gold/50 rounded-3xl p-5 shadow-2xl animate-fade-up max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-2">
+        <h3 id="fbTitle" class="text-base font-bold text-crimson dark:text-gold">Rate Your Experience</h3>
+        <button id="closeFeedbackBtn" class="w-8 h-8 rounded-full bg-stone-200 dark:bg-surface flex items-center justify-center hover:text-gold">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <p id="fbSub" class="text-xs text-stone-500 dark:text-muted">हॉटेल आस्वाद - तुमचे मत आमच्यासाठी महत्त्वाचे आहे!</p>
+
+      <div id="starContainer" class="flex items-center justify-center gap-2 my-3 text-3xl">
+        <button data-star="1" class="star-btn text-gold transition hover:scale-110"><i class="fa-solid fa-star"></i></button>
+        <button data-star="2" class="star-btn text-gold transition hover:scale-110"><i class="fa-solid fa-star"></i></button>
+        <button data-star="3" class="star-btn text-gold transition hover:scale-110"><i class="fa-solid fa-star"></i></button>
+        <button data-star="4" class="star-btn text-gold transition hover:scale-110"><i class="fa-solid fa-star"></i></button>
+        <button data-star="5" class="star-btn text-gold transition hover:scale-110"><i class="fa-solid fa-star"></i></button>
+      </div>
+
+      <!-- Quick Feedback Tags -->
+      <div id="fbQuickTags" class="flex flex-wrap gap-1.5 justify-center mb-3">
+        <button type="button" data-tag="Delicious Taste" class="fb-tag px-2.5 py-1 rounded-full text-[10px] font-semibold border border-gold/40 bg-royal-light dark:bg-obsidian hover:bg-gold hover:text-obsidian transition">Delicious Taste</button>
+        <button type="button" data-tag="Fast Service" class="fb-tag px-2.5 py-1 rounded-full text-[10px] font-semibold border border-gold/40 bg-royal-light dark:bg-obsidian hover:bg-gold hover:text-obsidian transition">Fast Service</button>
+        <button type="button" data-tag="Great Ambience" class="fb-tag px-2.5 py-1 rounded-full text-[10px] font-semibold border border-gold/40 bg-royal-light dark:bg-obsidian hover:bg-gold hover:text-obsidian transition">Great Ambience</button>
+        <button type="button" data-tag="Value for Money" class="fb-tag px-2.5 py-1 rounded-full text-[10px] font-semibold border border-gold/40 bg-royal-light dark:bg-obsidian hover:bg-gold hover:text-obsidian transition">Value for Money</button>
+      </div>
+
+      <div class="space-y-2.5">
+        <input id="fbName" type="text" placeholder="Your Name / तुमचे नाव" class="w-full bg-royal-light dark:bg-obsidian border border-royal-border dark:border-gold/30 rounded-xl px-3.5 py-2 text-xs outline-none" />
+        <textarea id="fbComment" rows="2" placeholder="Write your feedback / तुमचा अनुभव लिहा..." class="w-full bg-royal-light dark:bg-obsidian border border-royal-border dark:border-gold/30 rounded-xl px-3.5 py-2 text-xs outline-none"></textarea>
+      </div>
+
+      <div class="mt-3 space-y-2">
+        <button id="submitFeedbackBtn" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center justify-center gap-2 transition">
+          <i class="fa-brands fa-whatsapp text-sm"></i><span id="fbWaBtnText">Send Feedback on WhatsApp</span>
+        </button>
+        <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Aswad+Kon+Ajivali+Panvel+Raigad" target="_blank" rel="noopener"
+           class="w-full py-2.5 rounded-xl bg-gold hover:bg-gold-light text-obsidian text-xs font-bold flex items-center justify-center gap-2 transition">
+          <i class="fa-brands fa-google"></i><span id="fbGoogleBtnText">Leave a 5-Star Google Review</span>
+        </a>
+      </div>
+
+      <!-- Recent Local Reviews -->
+      <div id="localReviewsWrap" class="hidden mt-4 pt-3 border-t border-royal-border dark:border-gold/20">
+        <div class="text-[11px] font-bold text-crimson dark:text-gold uppercase tracking-wider mb-2">Recent Reviews</div>
+        <div id="localReviewsList" class="space-y-2 max-h-32 overflow-y-auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed top-24 left-1/2 -translate-x-1/2 z-[60] bg-gold text-obsidian font-bold text-xs px-4 py-2 rounded-full shadow-xl border border-obsidian/20"></div>
+
+  <script>
+    // Complete Bilingual Menu Data for हॉटेल आस्वाद - चव मैत्रीची.!
+    const MENU_CATEGORIES = [
+      {
+        id: 'veg-starters',
+        name: 'Veg Starters',
+        mr: 'व्हेज स्टार्टर्स',
+        items: [
+          { name: 'Veg Chilly', mr: 'व्हेज चिल्ली', price: 150, veg: true },
+          { name: 'Veg Manchurian Dry', mr: 'व्हेज मंचुरियन ड्राय', price: 170, veg: true },
+          { name: 'Veg Hong Kong Dry', mr: 'व्हेज हाँगकाँग ड्राय', price: 160, veg: true },
+          { name: 'Veg Crispy', mr: 'व्हेज क्रिस्पी', price: 200, veg: true },
+          { name: 'Veg 65', mr: 'व्हेज 65', price: 170, veg: true },
+          { name: 'Veg Shezwan Dry', mr: 'व्हेज शेझवान ड्राय', price: 170, veg: true },
+          { name: 'Veg Hot Garlic', mr: 'व्हेज हॉट गार्लीक', price: 170, veg: true },
+          { name: 'Veg Hara Bhara', mr: 'व्हेज हरा भरा', price: 180, veg: true },
+          { name: 'Veg Lollipop', mr: 'व्हेज लॉलीपॉप', price: 180, veg: true },
+          { name: 'Chana Garlic', mr: 'चना गार्लीक', price: 160, veg: true },
+          { name: 'Chana Koliwada', mr: 'चना कोळीवाडा', price: 150, veg: true },
+          { name: 'Kala Chana', mr: 'काळा चना', price: 120, veg: true },
+          { name: 'Paneer Chilly', mr: 'पनीर चिल्ली', price: 190, veg: true },
+          { name: 'Paneer Crispy', mr: 'पनीर क्रिस्पी', price: 180, veg: true },
+          { name: 'Paneer 65', mr: 'पनीर 65', price: 190, veg: true },
+          { name: 'Paneer Green Sauce', mr: 'पनीर ग्रीन सॉस', price: 190, veg: true },
+          { name: 'Paneer Sathey', mr: 'पनीर साठे', price: 190, veg: true },
+          { name: 'Paneer Hot & Garlic', mr: 'पनीर हॉट अॅण्ड गार्लीक', price: 190, veg: true },
+          { name: 'Mushroom Crispy', mr: 'मशरूम क्रिस्पी', price: 190, veg: true },
+          { name: 'Mushroom Hot & Garlic', mr: 'मशरूम हॉट अॅण्ड गार्लीक', price: 190, veg: true },
+          { name: 'Mushroom Chilly Dry', mr: 'मशरूम चिल्ली ड्राय', price: 200, veg: true },
+        ],
+      },
+      {
+        id: 'veg-rice',
+        name: 'Veg Rice',
+        mr: 'व्हेज राईस',
+        items: [
+          { name: 'Veg Fried Rice', mr: 'व्हेज फ्राईड राईस', half: 90, full: 140, veg: true },
+          { name: 'Veg Shezwan Rice', mr: 'व्हेज शेझवान राईस', half: 100, full: 150, veg: true },
+          { name: 'Veg Combination Rice', mr: 'व्हेज कॉम्बिनेशन राईस', price: 160, veg: true },
+          { name: 'Veg Manchurian Rice', mr: 'व्हेज मंचुरियन राईस', half: 120, full: 160, veg: true },
+          { name: 'Veg Triple Rice', mr: 'व्हेज ट्रिपल राईस', half: 130, full: 170, veg: true },
+          { name: 'Veg Hong Kong Rice', mr: 'व्हेज हाँगकाँग राईस', price: 170, veg: true },
+          { name: 'Veg Singapuri Rice', mr: 'व्हेज सिंगापुरी राईस', price: 180, veg: true },
+          { name: 'Veg Chopper Rice', mr: 'व्हेज चॉपर राईस', price: 190, veg: true },
+        ],
+      },
+      {
+        id: 'veg-soup',
+        name: 'Veg Soup',
+        mr: 'व्हेज सूप',
+        items: [
+          { name: 'Veg Manchow Soup', mr: 'व्हेज मंचाव सूप', half: 50, full: 80, veg: true },
+          { name: 'Veg Hot And Sour Soup', mr: 'व्हेज हॉट अँड सोर सूप', price: 90, veg: true },
+          { name: 'Veg Clear Soup', mr: 'व्हेज क्लिअर सूप', price: 80, veg: true },
+          { name: 'Veg Noodle Soup', mr: 'व्हेज नूडल सूप', price: 90, veg: true },
+          { name: 'Veg Royal Soup', mr: 'व्हेज रॉयल सूप', price: 100, veg: true },
+          { name: 'Cream Of Tomato Soup', mr: 'क्रीम ऑफ टोमॅटो सूप', price: 100, veg: true },
+        ],
+      },
+      {
+        id: 'veg-noodles',
+        name: 'Veg Noodles',
+        mr: 'व्हेज नूडल्स',
+        items: [
+          { name: 'Veg Hakka Noodle', mr: 'व्हेज हक्का नूडल', half: 90, full: 140, veg: true },
+          { name: 'Veg Shezwan Noodle', mr: 'व्हेज शेझवान नूडल', half: 100, full: 150, veg: true },
+          { name: 'Veg Manchurian Noodle', mr: 'व्हेज मंचुरियन नूडल', half: 120, full: 170, veg: true },
+          { name: 'Veg Triple Noodles', mr: 'व्हेज ट्रिपल नूडल्स', half: 130, full: 180, veg: true },
+          { name: 'Veg Burnt Garlic Noodle', mr: 'व्हेज बर्न लसूण नूडल', half: 120, full: 160, veg: true },
+          { name: 'Veg Hong Kong Noodle', mr: 'व्हेज हाँगकाँग नूडल', price: 170, veg: true },
+          { name: 'Veg Singapuri Noodle', mr: 'व्हेज सिंगापुरी नूडल', price: 180, veg: true },
+          { name: 'Veg American Choupsy', mr: 'व्हेज अमेरिकन चॉप्सी', price: 170, veg: true },
+          { name: 'Veg Chinese Choupsy', mr: 'व्हेज चायनीज चॉप्सी', price: 150, veg: true },
+        ],
+      },
+      {
+        id: 'veg-main',
+        name: 'Veg Main Course',
+        mr: 'व्हेज मेन कोर्स',
+        items: [
+          { name: 'Paneer Masala', mr: 'पनीर मसाला', price: 160, veg: true },
+          { name: 'Muttor Paneer', mr: 'मटर पनीर', price: 160, veg: true },
+          { name: 'Paneer Handi', mr: 'पनीर हंडी', price: 210, veg: true },
+          { name: 'Paneer Kadai', mr: 'पनीर कढाई', price: 190, veg: true },
+          { name: 'Paneer Bhurji', mr: 'पनीर भुर्जी', price: 150, veg: true },
+          { name: 'Paneer Butter Masala', mr: 'पनीर बटर मसाला', price: 180, veg: true },
+          { name: 'Paneer Tikka Masala', mr: 'पनीर टिक्का मसाला', price: 210, veg: true },
+          { name: 'Paneer Kolhapuri', mr: 'पनीर कोल्हापुरी', price: 140, veg: true },
+          { name: 'Paneer Lapeta', mr: 'पनीर लपेटा', price: 210, veg: true },
+          { name: 'Paneer Kofta', mr: 'पनीर कोफ्ता', price: 170, veg: true },
+          { name: 'Palak Paneer', mr: 'पालक पनीर', price: 160, veg: true },
+          { name: 'Paneer Pasanda', mr: 'पनीर पसंदा', price: 200, veg: true },
+          { name: 'Shahi Paneer', mr: 'शाही पनीर', price: 210, veg: true },
+          { name: 'Pitla Bhakari', mr: 'पिठलं भाकरी', price: 150, veg: true },
+          { name: 'Baingan Masala', mr: 'बैगन मसाला', price: 150, veg: true },
+          { name: 'Veg Maratha', mr: 'व्हेज मराठा', price: 180, veg: true },
+          { name: 'Kaju Masala / Korma', mr: 'काजू मसाला / कोरमा', price: 210, veg: true },
+          { name: 'Mix Veg', mr: 'मिक्स व्हेज', price: 120, veg: true },
+          { name: 'Veg Handi', mr: 'व्हेज हंडी', price: 180, veg: true },
+          { name: 'Veg Kadai', mr: 'व्हेज कढाई', price: 180, veg: true },
+          { name: 'Veg Tawa', mr: 'व्हेज तवा', price: 180, veg: true },
+          { name: 'Aloo Jeera', mr: 'आलू जीरा', price: 120, veg: true },
+          { name: 'Aloo Muttor', mr: 'आलू मटर', price: 130, veg: true },
+          { name: 'Shev Bhaji', mr: 'शेवभाजी', price: 120, veg: true },
+          { name: 'Mushroom Handi', mr: 'मशरूम हंडी', price: 180, veg: true },
+          { name: 'Mushroom Kadai', mr: 'मशरूम कढाई', price: 180, veg: true },
+          { name: 'Chana Masala', mr: 'चना मसाला', price: 120, veg: true },
+          { name: 'Akka Masoor', mr: 'अक्का मसूर', price: 120, veg: true },
+        ],
+      },
+      {
+        id: 'nonveg-starters',
+        name: 'Non-Veg Starters',
+        mr: 'नॉनव्हेज स्टार्टर्स',
+        items: [
+          { name: 'Chicken Manchurian Dry', mr: 'चिकन मंचुरियन ड्राय', half: 140, full: 180, veg: false },
+          { name: 'Chicken Chilli', mr: 'चिकन चिली', half: 140, full: 180, veg: false },
+          { name: 'Chicken Hot Garlic', mr: 'चिकन हॉट गार्लिक', half: 150, full: 190, veg: false },
+          { name: 'Chicken Crispy', mr: 'चिकन क्रिस्पी', half: 150, full: 190, veg: false },
+          { name: 'Chicken 65', mr: 'चिकन 65', half: 140, full: 180, veg: false },
+          { name: 'Chicken Roast', mr: 'चिकन रोस्ट', half: 190, full: 320, veg: false },
+          { name: 'Chicken Ghee Roast', mr: 'चिकन घी रोस्ट', price: 250, veg: false },
+          { name: 'Chicken Lollipop', mr: 'चिकन लॉलीपॉप', half: 130, full: 180, veg: false },
+          { name: 'Chicken Lollipop Masala', mr: 'चिकन लॉलीपॉप मसाला', half: 150, full: 200, veg: false },
+          { name: 'Chicken Hongkong', mr: 'चिकन हाँगकाँग', price: 200, veg: false },
+          { name: 'Chicken Kharata', mr: 'चिकन खराटा', price: 230, veg: false },
+          { name: 'Chicken Liver Peta', mr: 'चिकन लिव्हर पेटा', price: 200, veg: false },
+          { name: 'Chicken Tawa', mr: 'चिकन तवा', price: 220, veg: false },
+          { name: 'Chicken Chatpata', mr: 'चिकन चटपटा', price: 220, veg: false },
+          { name: 'Chicken Sathe', mr: 'चिकन साठे', price: 190, veg: false },
+          { name: 'Chicken Garlic', mr: 'चिकन गार्लिक', price: 200, veg: false },
+          { name: 'Chicken BBQ', mr: 'चिकन बार्बेक्यू', price: 200, veg: false },
+          { name: 'Chicken Lemon Dry', mr: 'चिकन लेमन ड्राय', price: 220, veg: false },
+        ],
+      },
+      {
+        id: 'nonveg-main',
+        name: 'Non-Veg Main Course',
+        mr: 'नॉनव्हेज मेन कोर्स',
+        items: [
+          { name: 'Chicken Masala', mr: 'चिकन मसाला', price: 130, veg: false },
+          { name: 'Chicken Sukka', mr: 'चिकन सुक्का', price: 140, veg: false },
+          { name: 'Chicken Kolhapuri', mr: 'चिकन कोल्हापुरी', price: 140, veg: false },
+          { name: 'Chicken Liver Peta Masala', mr: 'चिकन लिव्हर पेटा मसाला', price: 180, veg: false },
+          { name: 'Chicken Kadai', mr: 'चिकन कढाई', half: 250, full: 450, veg: false },
+          { name: 'Chicken Handi', mr: 'चिकन हंडी', half: 250, full: 450, veg: false },
+          { name: 'Chicken Lapeta', mr: 'चिकन लपेटा', half: 250, full: 450, veg: false },
+          { name: 'Butter Chicken', mr: 'बटर चिकन', half: 280, full: 480, veg: false },
+          { name: 'Murgh Musallam', mr: 'मुर्घ मुसल्लम', half: 300, full: 560, veg: false },
+          { name: 'Chicken Tikka Masala', mr: 'चिकन टिक्का मसाला', price: 210, veg: false },
+          { name: 'Chicken Laziz', mr: 'चिकन लझीज', price: 220, veg: false },
+          { name: 'Chicken Tawa Masala', mr: 'चिकन तवा मसाला', price: 190, veg: false },
+          { name: 'Chicken Adraki', mr: 'चिकन अद्रकी', price: 240, veg: false },
+          { name: 'Chicken Patiyala', mr: 'चिकन पटियाला', price: 220, veg: false },
+        ],
+      },
+      {
+        id: 'tandoori',
+        name: 'Tandoori',
+        mr: 'तंदूरी',
+        items: [
+          { name: 'Chicken Tandoori', mr: 'चिकन तंदूरी', half: 220, full: 410, veg: false },
+          { name: 'Chicken Tikka', mr: 'चिकन टिक्का', price: 210, veg: false },
+          { name: 'Chicken Lollipop Tandoori', mr: 'चिकन लॉलीपॉप', price: 220, veg: false },
+          { name: 'Chicken Tangdi Kabab', mr: 'चिकन तंगडी कबाब', price: 220, veg: false },
+          { name: 'Chicken Lever Peta', mr: 'चिकन लीव्हर पेटा', price: 210, veg: false },
+          { name: 'Paneer Tikka', mr: 'पनीर टिक्का', price: 210, veg: true },
+          { name: 'Mushroom Tikka', mr: 'मशरूम टिक्का', price: 210, veg: true },
+          { name: 'Aloo Tikka', mr: 'आलू टिक्का', price: 180, veg: true },
+        ],
+      },
+      {
+        id: 'biryani',
+        name: 'Biryani',
+        mr: 'बिर्याणी',
+        items: [
+          { name: 'Chicken Biryani', mr: 'चिकन बिर्याणी', price: 140, veg: false },
+          { name: 'Chicken Tandoori Biryani', mr: 'चिकन तंदुरी बिर्याणी', price: 200, veg: false },
+          { name: 'Chicken Boneless Biryani', mr: 'चिकन बोनलेस बिर्याणी', price: 150, veg: false },
+          { name: 'Chicken Tikka Biryani', mr: 'चिकन टिक्का बिर्याणी', price: 170, veg: false },
+          { name: 'Chicken Hydrabadi', mr: 'चिकन हैद्राबादी', price: 160, veg: false },
+          { name: 'Prawns Biryani', mr: 'प्रॉन्स बिर्याणी', price: 250, veg: false },
+          { name: 'Egg Biryani', mr: 'अंडा बिर्याणी', price: 130, veg: false, egg: true },
+          { name: 'Veg Biryani', mr: 'व्हेज बिर्याणी', price: 130, veg: true },
+          { name: 'Veg Hydrabadi Biryani', mr: 'व्हेज हैद्राबादी बिर्याणी', price: 140, veg: true },
+          { name: 'Veg Pulav Biryani', mr: 'व्हेज पुलाव बिर्याणी', price: 130, veg: true },
+          { name: 'Paneer Biryani', mr: 'पनीर बिर्याणी', price: 140, veg: true },
+          { name: 'Paneer Pulav', mr: 'पनीर पुलाव', price: 140, veg: true },
+          { name: 'Mushroom Biryani', mr: 'मशरूम बिर्याणी', price: 150, veg: true },
+          { name: 'Paneer Tikka Biryani', mr: 'पनीर टिक्का बिर्याणी', price: 180, veg: true },
+        ],
+      },
+      {
+        id: 'eggs',
+        name: 'Eggs',
+        mr: 'अंडा',
+        items: [
+          { name: 'Egg Masala', mr: 'अंडा मसाला', price: 100, veg: false, egg: true },
+          { name: 'Egg Curry', mr: 'अंडा करी', price: 100, veg: false, egg: true },
+          { name: 'Egg Bhurji', mr: 'अंडा भुर्जी', price: 80, veg: false, egg: true },
+          { name: 'Egg Omelette', mr: 'अंडा ऑम्लेट', price: 60, veg: false, egg: true },
+          { name: 'Egg Half Fry', mr: 'अंडा हाफ फ्राय', price: 60, veg: false, egg: true },
+          { name: 'Egg Boil', mr: 'अंडा बॉईल', price: 50, veg: false, egg: true },
+        ],
+      },
+      {
+        id: 'seafood',
+        name: 'Seafood',
+        mr: 'सी फूड',
+        items: [
+          { name: 'Mandeli Fry', mr: 'मांदेली फ्राय', labelPrice: 'APS', veg: false, apsEditable: true },
+          { name: 'Bombil Koliwada', mr: 'बोंबील कोळीवाडा', labelPrice: 'APS', veg: false, apsEditable: true },
+          { name: 'Bombil Tawa', mr: 'बोंबील तवा', labelPrice: 'APS', veg: false, apsEditable: true },
+          { name: 'Bombil Masala', mr: 'बोंबील मसाला', labelPrice: 'APS', veg: false, apsEditable: true },
+          { name: 'Bangda Fry', mr: 'बांगडा फ्राय', labelPrice: 'APS', veg: false, apsEditable: true },
+          { name: 'Bangda Masala', mr: 'बांगडा मसाला', labelPrice: 'APS', veg: false, apsEditable: true },
+          { name: 'Paplet Koliwada', mr: 'पापलेट कोळीवाडा', labelPrice: 'APS', veg: false, apsEditable: true },
+          { name: 'Paplet Tawa', mr: 'पापलेट तवा', labelPrice: 'APS', veg: false, apsEditable: true },
+          { name: 'Paplet Masala', mr: 'पापलेट मसाला', labelPrice: 'APS', veg: false, apsEditable: true },
+          { name: 'Surmai Tawa', mr: 'सुरमई तवा', labelPrice: 'APS', veg: false, apsEditable: true },
+          { name: 'Surmai Koliwada', mr: 'सुरमई कोळीवाडा', labelPrice: 'APS', veg: false, apsEditable: true },
+          { name: 'Surmai Masala', mr: 'सुरमई मसाला', labelPrice: 'APS', veg: false, apsEditable: true },
+          { name: 'Prawns Tawa', mr: 'प्रॉन्स तवा', labelPrice: 'APS', veg: false, apsEditable: true },
+          { name: 'Prawns Masala', mr: 'प्रॉन्स मसाला', labelPrice: 'APS', veg: false, apsEditable: true },
+        ],
+      },
+      {
+        id: 'mutton',
+        name: 'Mutton',
+        mr: 'मटण',
+        items: [
+          { name: 'Mutton Masala', mr: 'मटण मसाला', price: 250, veg: false },
+          { name: 'Mutton Sukka', mr: 'मटण सुक्का', price: 250, veg: false },
+          { name: 'Mutton Kolhapuri', mr: 'मटण कोल्हापुरी', price: 280, veg: false },
+          { name: 'Mutton Hydrabadi', mr: 'हैद्राबादी मटण', price: 270, veg: false },
+          { name: 'Mutton Kadai', mr: 'मटण कढाई', price: 250, veg: false },
+          { name: 'Mutton Handi', mr: 'मटण हंडी', half: 450, full: 800, veg: false },
+          { name: 'Mutton Lapeta', mr: 'मटण लपेटा', half: 450, full: 800, veg: false },
+        ],
+      },
+      {
+        id: 'thali',
+        name: 'Thali',
+        mr: 'थाळी',
+        items: [
+          { name: 'Veg Thali', mr: 'व्हेज थाळी', price: 180, veg: true, desc: 'Dal, Sukhi Bhaji, Masala Bhaji, 3 Chapati, Jeera Rice, Papad, Achar', descMr: 'डाळ, सुखी भाजी, मसाला भाजी, ३ चपात्या, जिरा भात, पापड, लोणचे' },
+          { name: 'Chicken Thali', mr: 'चिकन थाळी', price: 210, veg: false, desc: '3pc Sukka, 3pc Gravy, 3 Chapati, Jeera Rice', descMr: '३ पीस सुक्का, ३ पीस ग्रेव्ही, ३ चपात्या, जिरा भात' },
+          { name: 'Egg Thali', mr: 'अंड्याची थाळी', price: 150, veg: false, egg: true, desc: '1pc Sukka Egg, 1pc Gravy, 3 Chapati, Jeera Rice', descMr: '१ पीस सुक्का अंडे, १ पीस ग्रेव्ही, ३ चपात्या, जिरा भात' },
+          { name: 'Mutton Thali', mr: 'मटण थाळी', price: 290, veg: false, desc: '3pc Sukka, 3pc Gravy, 3 Chapati, Jeera Rice', descMr: '३ पीस सुक्का, ३ पीस ग्रेव्ही, ३ चपात्या, जिरा भात' },
+          { name: 'Fish Thali', mr: 'मासे थाळी', labelPrice: 'APS', veg: false, apsEditable: true, desc: 'Sukka, Gravy, 3 Chapati, Jeera Rice', descMr: 'सुक्का, ग्रेव्ही, ३ चपात्या, जिरा भात' },
+        ],
+      },
+      {
+        id: 'roti',
+        name: 'Roti / Chapati',
+        mr: 'रोटी / चपाती',
+        items: [
+          { name: 'Chapati', mr: 'चपाती', price: 15, veg: true },
+          { name: 'Tandoori Roti', mr: 'तंदुरी रोटी', price: 10, veg: true },
+          { name: 'Butter Roti', mr: 'बटर रोटी', price: 15, veg: true },
+          { name: 'Naan', mr: 'नान', price: 25, veg: true },
+          { name: 'Butter Naan', mr: 'बटर नान', price: 30, veg: true },
+          { name: 'Bhakari', mr: 'भाकरी', price: 25, veg: true },
+        ],
+      },
+      {
+        id: 'rice',
+        name: 'Rice',
+        mr: 'राईस',
+        items: [
+          { name: 'Plain Rice', mr: 'साधा भात', price: 80, veg: true },
+          { name: 'Jeera Rice', mr: 'जिरा भात', price: 90, veg: true },
+          { name: 'Dal Khichdi', mr: 'दाल खिचडी', price: 160, veg: true },
+          { name: 'Masala Rice', mr: 'मसाला भात', price: 120, veg: true },
+          { name: 'Biryani Rice', mr: 'बिर्याणी भात', price: 90, veg: true },
+        ],
+      },
+      {
+        id: 'daal',
+        name: 'Daal',
+        mr: 'डाळ',
+        items: [
+          { name: 'Daal Fry', mr: 'डाळ फ्राय', price: 90, veg: true },
+          { name: 'Daal Butter Fry', mr: 'डाळ बटर फ्राय', price: 100, veg: true },
+          { name: 'Daal Palak', mr: 'डाळ पालक', price: 110, veg: true },
+          { name: 'Daal Tadka', mr: 'डाळ तडका', price: 120, veg: true },
+          { name: 'Daal Kolhapuri', mr: 'डाळ कोल्हापूरी', price: 120, veg: true },
+        ],
+      },
+      {
+        id: 'salad',
+        name: 'Salad / Papad',
+        mr: 'सॅलड / पापड',
+        items: [
+          { name: 'Raita', mr: 'रायता', price: 50, veg: true },
+          { name: 'Dahi / Curd', mr: 'दही', price: 50, veg: true },
+          { name: 'Green Salad', mr: 'ग्रीन सॅलड', price: 60, veg: true },
+          { name: 'Roasted Papad', mr: 'भाजलेले पापड', price: 30, veg: true },
+          { name: 'Masala Papad', mr: 'मसाला पापड', price: 50, veg: true },
+          { name: 'Fry Papad', mr: 'पापड फ्राय', price: 30, veg: true },
+        ],
+      },
+      {
+        id: 'colddrinks',
+        name: 'Coldrinks',
+        mr: 'थंड पेये',
+        items: [
+          { name: 'Mineral Water', mr: 'मिनरल वॉटर', labelPrice: 'MRP', veg: true },
+          { name: 'Coldrinks', mr: 'थंड पेये', labelPrice: 'MRP', veg: true },
+          { name: 'Soda', mr: 'सोडा', labelPrice: 'MRP', veg: true },
+        ],
+      },
+    ];
+
+    const I18N = {
+      en: {
+        langBtn: 'मराठी',
+        searchPlaceholder: 'Search dish / डिश शोधा...',
+        all: 'All', veg: 'Veg', nonveg: 'Non-Veg', egg: 'Egg',
+        bannerTitle: 'Fresh & Authentic Taste',
+        fastOrder: 'Fast Order', allItems: 'All Menu Items',
+        dishes: 'dishes', dish: 'dish',
+        add: '+ Add', half: 'Half', full: 'Full', outOfStock: 'Out of Stock',
+        emptyTitle: 'No dishes found',
+        emptySub: 'Try changing your search or Veg/Non-Veg filter.',
+        showAll: 'Show All Dishes',
+        yourOrder: 'Your Order', viewCart: 'View Cart',
+        subtotal: 'Subtotal (Fixed Items)', grandTotal: 'Grand Total',
+        variableNote: '* APS / MRP items price will be confirmed on call/WhatsApp.',
+        orderType: 'Order Type', dineIn: 'Dine-in', takeaway: 'Takeaway', delivery: 'Delivery',
+        tableNo: 'Table No.', pickupTime: 'Pickup Time', deliveryAddress: 'Delivery Address',
+        yourName: 'Your Name', specialRequest: 'Cooking Instructions (Optional)',
+        clear: 'Clear', orderWa: 'Order on WhatsApp',
+        footerWa: 'Chat on WhatsApp', footerReview: 'Give Feedback / 5-Star Review',
+        footerNote: '* Seafood & Fish Thali priced APS (As Per Size). Coldrinks priced at MRP.',
+        qrTitle: 'Table QR Code', qrTableLabel: 'Select Table to generate QR',
+        copyLink: 'Copy Link', downloadPng: 'Download PNG', copied: 'Link copied!',
+        fbTitle: 'Rate Your Experience', fbWaBtn: 'Send Feedback on WhatsApp',
+        fbGoogleBtn: 'Leave a 5-Star Google Review',
+        historyTitle: 'Order History', reorder: 'Reorder',
+        emptyHistory: 'No past orders yet. Place your first order!',
+        emptyCart: 'Your cart is empty. Add delicious dishes from the menu!',
+        enterPin: 'Enter PIN', invalidPin: 'Invalid PIN',
+      },
+      mr: {
+        langBtn: 'EN',
+        searchPlaceholder: 'डिश शोधा / Search dish...',
+        all: 'सर्व', veg: 'व्हेज', nonveg: 'नॉनव्हेज', egg: 'अंडा',
+        bannerTitle: 'ताजी आणि अस्सल घरगुती चव',
+        fastOrder: 'जलद ऑर्डर', allItems: 'संपूर्ण मेनू',
+        dishes: 'पदार्थ', dish: 'पदार्थ',
+        add: '+ जोडा', half: 'हाफ', full: 'फुल', outOfStock: 'संपले आहे',
+        emptyTitle: 'कोणताही पदार्थ आढळला नाही',
+        emptySub: 'कृपया तुमचा शोध किंवा फिल्टर बदला.',
+        showAll: 'सर्व पदार्थ दाखवा',
+        yourOrder: 'तुमची ऑर्डर', viewCart: 'कार्ट पहा',
+        subtotal: 'उप-एकूण (निश्चित दर)', grandTotal: 'एकूण बिल',
+        variableNote: '* APS / MRP पदार्थांचे दर कॉल किंवा व्हॉट्सॲपवर निश्चित केले जातील.',
+        orderType: 'ऑर्डर प्रकार', dineIn: 'टेबलवर जेवण', takeaway: 'पार्सल', delivery: 'होम डिलिव्हरी',
+        tableNo: 'टेबल क्रमांक', pickupTime: 'पार्सल घेण्याची वेळ', deliveryAddress: 'डिलिव्हरी पत्ता',
+        yourName: 'तुमचे नाव', specialRequest: 'खास सूचना (ऐच्छिक)',
+        clear: 'साफ करा', orderWa: 'व्हॉट्सॲपवर ऑर्डर करा',
+        footerWa: 'व्हॉट्सॲपवर चॅट करा', footerReview: 'फीडबॅक / ५-स्टार रिव्ह्यू द्या',
+        footerNote: '* सी फूड आणि मासे थाळीचे दर APS (आकारानुसार). थंड पेये MRP दराने.',
+        qrTitle: 'टेबल QR कोड', qrTableLabel: 'QR साठी टेबल क्रमांक निवडा',
+        copyLink: 'लिंक कॉपी', downloadPng: 'PNG डाउनलोड', copied: 'लिंक कॉपी झाली!',
+        fbTitle: 'तुमचा अनुभव रेट करा', fbWaBtn: 'व्हॉट्सॲपवर फीडबॅक पाठवा',
+        fbGoogleBtn: 'Google वर ५-स्टार रिव्ह्यू द्या',
+        historyTitle: 'मागील ऑर्डर्स', reorder: 'पुन्हा ऑर्डर करा',
+        emptyHistory: 'अजून कोणतीही ऑर्डर नाही.',
+        emptyCart: 'तुमची कार्ट रिकामी आहे. मेनूमधून आवडते पदार्थ जोडा!',
+        enterPin: 'पिन टाका', invalidPin: 'चुकीचा पिन',
+      },
+    };
+
+    // Persistent LocalStorage Keys
+    const LS_SPECIAL = 'aswad_special_ticker_v1';
+    const LS_APS = 'aswad_aps_rates_v1';
+    const LS_OOS = 'aswad_out_of_stock_v1';
+    const LS_THEME = 'aswad_theme_v1';
+    const LS_LANG = 'aswad_lang_v1';
+    const LS_FEEDBACK = 'aswad_feedbacks_v1';
+    const LS_TABLE = 'aswad_active_table_v1';
+    const LS_QR_BASE_URL = 'aswad_qr_base_url_v1';
+    const LS_CART = 'aswad_cart_v1';
+    const LS_GST = 'aswad_gst_pct_v1';
+    const LS_HISTORY = 'aswad_order_history_v1';
+
+    const DEFAULT_TICKER = "🔥 आजचे स्पेशल: ताजे पापलेट, सुरमई, बोंबील फ्राय & चिकन हंडी | Fresh Seafood Available Daily | Fast WhatsApp Order: 9226521119";
+
+    // Safe Storage Helpers
+    function safeGet(key, fallback = null) {
+      try { const v = localStorage.getItem(key); return v !== null ? v : fallback; } catch { return fallback; }
+    }
+    function safeSet(key, val) {
+      try { localStorage.setItem(key, val); } catch {}
+    }
+    function safeRemove(key) {
+      try { localStorage.removeItem(key); } catch {}
+    }
+    function safeJSON(str, fallback) {
+      try { return str ? JSON.parse(str) : fallback; } catch { return fallback; }
+    }
+
+    // App State
+    let lang = safeGet(LS_LANG, 'en');
+    let activeCategory = 'all';
+    let dietFilter = 'all';
+    let searchQuery = '';
+    let orderType = 'Dine-in';
+    let selectedTable = safeGet(LS_TABLE, '');
+    let cart = safeJSON(safeGet(LS_CART, '{}'), {});
+    let selectedStars = 5;
+    let selectedFbTags = [];
+    let gstPct = Number(safeGet(LS_GST, '0')) || 0;
+    let specialTicker = safeGet(LS_SPECIAL, DEFAULT_TICKER);
+    let apsRates = safeJSON(safeGet(LS_APS, '{}'), {});
+    let outOfStockMap = safeJSON(safeGet(LS_OOS, '{}'), {});
+    let orderHistory = safeJSON(safeGet(LS_HISTORY, '[]'), []);
+
+    // URL Table Auto-Detection (?table=4, #table=4, #4)
+    function parseTableFromUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const qTbl = params.get('table');
+        if (qTbl && /^\d+$/.test(qTbl)) return qTbl;
+
+        const hash = (window.location.hash || '').replace(/^#/, '');
+        if (/^\d+$/.test(hash)) return hash;
+        const m = hash.match(/table[=\-_:]?(\d+)/i);
+        if (m && m[1]) return m[1];
+      } catch {}
+      return null;
+    }
+
+    // Update Active Table Banner & Indicator
+    function updateActiveTableBanner() {
+      const banner = document.getElementById('activeTableBanner');
+      const bannerText = document.getElementById('activeTableBannerText');
+      const badge = document.getElementById('tableIndicatorBadge');
+      const badgeText = document.getElementById('tableIndicatorText');
+      const sel = document.getElementById('tableNumberSelect');
+      if (!banner || !bannerText) return;
+
+      if (selectedTable) {
+        const label = lang === 'mr' ? `टेबल क्र. ${selectedTable} • टेबलवर जेवण` : `Table No. ${selectedTable} • Dine-In`;
+        bannerText.textContent = label;
+        banner.classList.remove('hidden');
+        if (badge && badgeText) {
+          badgeText.textContent = lang === 'mr' ? `टेबल ${selectedTable}` : `Table ${selectedTable}`;
+          badge.classList.remove('hidden');
+        }
+        if (sel) sel.value = selectedTable;
+      } else {
+        banner.classList.add('hidden');
+        if (badge) badge.classList.add('hidden');
+      }
+    }
+
+    function updateOrderTypeLabels() {
+      const t = I18N[lang];
+      const tableWrap = document.getElementById('tableSelectWrap');
+      const detailWrap = document.getElementById('detailInputWrap');
+      const detailLabel = document.getElementById('detailLabel');
+      const detailInput = document.getElementById('customerDetail');
+      if (!tableWrap || !detailWrap || !detailLabel || !detailInput) return;
+
+      if (orderType === 'Dine-in') {
+        tableWrap.classList.remove('hidden');
+        detailWrap.classList.add('hidden');
+      } else if (orderType === 'Takeaway') {
+        tableWrap.classList.add('hidden');
+        detailWrap.classList.remove('hidden');
+        detailLabel.textContent = t.pickupTime;
+        detailInput.placeholder = lang === 'mr' ? 'उदा. १५ मिनिटात' : 'e.g. In 15 mins';
+      } else {
+        tableWrap.classList.add('hidden');
+        detailWrap.classList.remove('hidden');
+        detailLabel.textContent = t.deliveryAddress;
+        detailInput.placeholder = lang === 'mr' ? 'तुमचा पत्ता लिहा...' : 'Enter delivery address...';
+      }
+    }
+
+    function setActiveTable(tableNum, showNotification = false) {
+      const num = Number(tableNum);
+      if (num >= 1 && num <= 15) {
+        selectedTable = String(num);
+        safeSet(LS_TABLE, selectedTable);
+        orderType = 'Dine-in';
+        document.querySelectorAll('.order-type-btn').forEach(b => {
+          const isDine = b.dataset.orderType === 'Dine-in';
+          b.className = isDine
+            ? 'order-type-btn py-2.5 px-2 rounded-xl text-xs font-semibold border transition bg-gold text-obsidian border-gold'
+            : 'order-type-btn py-2.5 px-2 rounded-xl text-xs font-semibold border transition bg-royal-light dark:bg-surface border-royal-border dark:border-gold/25';
+        });
+        updateOrderTypeLabels();
+        updateActiveTableBanner();
+        if (showNotification) {
+          playPopSound();
+          showToast(lang === 'mr' ? `टेबल क्र. ${selectedTable} निवडले गेले!` : `Table No. ${selectedTable} selected!`);
+        }
+      }
+    }
+
+    function clearActiveTable() {
+      selectedTable = '';
+      safeRemove(LS_TABLE);
+      updateActiveTableBanner();
+      showToast(lang === 'mr' ? 'टेबल निवड काढली' : 'Table cleared');
+    }
+
+    // Pop Sound & Haptic Feedback
+    let audioCtx = null;
+    function playPopSound() {
+      try {
+        if (navigator.vibrate) navigator.vibrate(25);
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.06);
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.09);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + 0.09);
+      } catch {}
+    }
+
+    // Toast
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 1800);
+    }
+
+    function getEffectiveItemPrice(item) {
+      if (item.apsEditable && apsRates[item.name] && Number(apsRates[item.name]) > 0) {
+        return { price: Number(apsRates[item.name]), labelPrice: null };
+      }
+      if (item.labelPrice) return { price: null, labelPrice: item.labelPrice };
+      return { price: item.price, labelPrice: null };
+    }
+
+    function renderTicker() {
+      const track = document.getElementById('specialTickerTrack');
+      const liveApsBits = Object.entries(apsRates).filter(([, v]) => Number(v) > 0).map(([n, v]) => `${n}: ₹${v}`);
+      const fullText = liveApsBits.length > 0 ? `${specialTicker}   •   🐟 Live Rates: ${liveApsBits.join(' | ')}` : specialTicker;
+      track.innerHTML = `<span>${fullText}</span><span>•</span><span>${fullText}</span><span>•</span>`;
+    }
+
+    function applyTheme(mode) {
+      const htmlEl = document.documentElement;
+      const icon = document.getElementById('themeIcon');
+      if (mode === 'light') { htmlEl.classList.remove('dark'); icon.className = 'fa-solid fa-moon text-xs'; }
+      else { htmlEl.classList.add('dark'); icon.className = 'fa-solid fa-sun text-xs'; }
+      safeSet(LS_THEME, mode);
+    }
+
+    function applyLanguage() {
+      const t = I18N[lang];
+      document.getElementById('langToggleBtn').textContent = t.langBtn;
+      document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+      document.getElementById('dietAllBtn').textContent = t.all;
+      document.getElementById('dietVegBtn').querySelector('span:last-child').textContent = t.veg;
+      document.getElementById('dietNonVegBtn').querySelector('span:last-child').textContent = t.nonveg;
+      document.getElementById('dietEggBtn').querySelector('span:last-child').textContent = t.egg;
+      document.getElementById('bannerTitle').textContent = t.bannerTitle;
+      document.getElementById('fastOrderBadge').textContent = t.fastOrder;
+      document.getElementById('emptyTitle').textContent = t.emptyTitle;
+      document.getElementById('emptySub').textContent = t.emptySub;
+      document.getElementById('resetFiltersBtn').textContent = t.showAll;
+      document.getElementById('cartBarLabel').textContent = t.yourOrder;
+      document.getElementById('cartBarCta').textContent = t.viewCart;
+      document.getElementById('cartModalTitle').textContent = t.yourOrder;
+      document.getElementById('subtotalLabel').textContent = t.subtotal;
+      document.getElementById('grandTotalLabel').textContent = t.grandTotal;
+      document.getElementById('orderTypeLabel').textContent = t.orderType;
+      document.getElementById('typeDineIn').querySelector('span').textContent = t.dineIn;
+      document.getElementById('typeTakeaway').querySelector('span').textContent = t.takeaway;
+      document.getElementById('typeDelivery').querySelector('span').textContent = t.delivery;
+      document.getElementById('tableSelectLabel').textContent = t.tableNo;
+      document.getElementById('nameLabel').textContent = t.yourName;
+      document.getElementById('noteLabel').textContent = t.specialRequest;
+      document.getElementById('clearCartBtn').textContent = t.clear;
+      document.getElementById('waOrderBtnText').textContent = t.orderWa;
+      document.getElementById('footerWaBtn').textContent = t.footerWa;
+      document.getElementById('footerReviewBtn').textContent = t.footerReview;
+      document.getElementById('footerNote').textContent = t.footerNote;
+      document.getElementById('qrModalTitle').textContent = t.qrTitle;
+      document.getElementById('qrTableLabel').textContent = t.qrTableLabel;
+      document.getElementById('copyQrLinkText').textContent = t.copyLink;
+      document.getElementById('downloadQrText').textContent = t.downloadPng;
+      document.getElementById('simulateScanText').textContent = lang === 'mr' ? 'स्कॅन टेस्ट करा (Simulate)' : 'Simulate Scan';
+      document.getElementById('fbTitle').textContent = t.fbTitle;
+      document.getElementById('fbWaBtnText').textContent = t.fbWaBtn;
+      document.getElementById('fbGoogleBtnText').textContent = t.fbGoogleBtn;
+      document.getElementById('historyModalTitle').querySelector('span').textContent = t.historyTitle;
+      document.getElementById('adminPinLabel').textContent = t.enterPin;
+      document.getElementById('adminPinError').textContent = t.invalidPin;
+
+      updateOrderTypeLabels();
+      updateActiveTableBanner();
+      renderCategoryTabs();
+      renderMenu();
+      renderCartItems();
+    }
+
+    function dietBadge(isVeg, isEgg = false) {
+      const color = isVeg ? 'emerald-500' : (isEgg ? 'amber-400' : 'red-500');
+      return `<span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded-sm border border-${color} shrink-0 mt-0.5"><span class="w-1.5 h-1.5 rounded-full bg-${color}"></span></span>`;
+    }
+
+    function renderCategoryTabs() {
+      const t = I18N[lang];
+      const tabs = [{ id: 'all', label: t.all }, ...MENU_CATEGORIES.map(c => ({ id: c.id, label: lang === 'mr' ? c.mr : c.name }))];
+      const container = document.getElementById('categoryTabs');
+      container.innerHTML = tabs.map(tab => {
+        const isActive = activeCategory === tab.id;
+        return `<button data-cat="${tab.id}" class="cat-tab shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition border ${isActive ? 'bg-gold text-obsidian border-gold shadow-sm' : 'bg-royal-card dark:bg-surface/80 text-stone-700 dark:text-cream/80 border-royal-border dark:border-gold/20 hover:border-gold/60'}">${tab.label}</button>`;
+      }).join('');
+      document.querySelectorAll('.cat-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.cat;
+          renderCategoryTabs();
+          renderMenu();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    // Cart Operations
+    function getCartKey(name, variant) { return `${name}__${variant || 'std'}`; }
+    function addToCart(item, variant = '', price = null, labelPrice = null) {
+      if (outOfStockMap[item.name]) { showToast(I18N[lang].outOfStock); return; }
+      playPopSound();
+      const key = getCartKey(item.name, variant);
+      if (cart[key]) cart[key].qty += 1;
+      else cart[key] = { name: item.name, mr: item.mr, variant, price, labelPrice, veg: item.veg, egg: !!item.egg, qty: 1 };
+      safeSet(LS_CART, JSON.stringify(cart));
+      updateCartUI();
+      showToast(`✓ ${lang === 'mr' ? item.mr : item.name}${variant ? ` (${variant})` : ''}`);
+    }
+
+    function updateQty(key, delta) {
+      if (!cart[key]) return;
+      if (delta > 0) playPopSound();
+      cart[key].qty += delta;
+      if (cart[key].qty <= 0) delete cart[key];
+      safeSet(LS_CART, JSON.stringify(cart));
+      updateCartUI();
+      renderCartItems();
+    }
+
+    function getCartTotals() {
+      let totalQty = 0, subtotal = 0, hasVariable = false;
+      Object.values(cart).forEach(entry => {
+        totalQty += entry.qty;
+        if (typeof entry.price === 'number') subtotal += entry.price * entry.qty;
+        else hasVariable = true;
+      });
+      const gstAmount = gstPct > 0 ? Math.round((subtotal * gstPct) / 100) : 0;
+      const grandTotal = subtotal + gstAmount;
+      return { totalQty, subtotal, gstAmount, grandTotal, hasVariable };
+    }
+
+    function updateCartUI() {
+      const { totalQty, grandTotal } = getCartTotals();
+      const bar = document.getElementById('cartBar');
+      if (totalQty > 0) {
+        bar.classList.remove('hidden');
+        document.getElementById('cartBarCount').textContent = totalQty;
+        document.getElementById('cartBarTotal').textContent = `₹${grandTotal}`;
+      } else {
+        bar.classList.add('hidden');
+      }
+    }
+
+    function renderMenu() {
+      const t = I18N[lang];
+      const q = searchQuery.trim().toLowerCase();
+      let totalDishesShown = 0, html = '';
+      const cats = activeCategory === 'all' ? MENU_CATEGORIES : MENU_CATEGORIES.filter(c => c.id === activeCategory);
+
+      cats.forEach(cat => {
+        const filtered = cat.items.filter(item => {
+          if (dietFilter === 'veg' && !item.veg) return false;
+          if (dietFilter === 'nonveg' && (item.veg || item.egg)) return false;
+          if (dietFilter === 'egg' && !item.egg) return false;
+          if (q) {
+            return item.name.toLowerCase().includes(q) || item.mr.toLowerCase().includes(q) || (item.desc && item.desc.toLowerCase().includes(q));
+          }
+          return true;
+        });
+        if (filtered.length === 0) return;
+        totalDishesShown += filtered.length;
+
+        const catHeading = lang === 'mr' ? cat.mr : cat.name;
+        const catSub = lang === 'mr' ? cat.name : cat.mr;
+
+        html += `
+          <section class="space-y-2.5 animate-fade-up">
+            <div class="flex items-center justify-between border-b border-royal-border dark:border-gold/25 pb-1.5">
+              <div class="flex items-baseline gap-2">
+                <h3 class="text-base sm:text-lg font-bold text-crimson dark:text-gold">${catHeading}</h3>
+                <span class="text-xs text-stone-500 dark:text-muted">${catSub}</span>
+              </div>
+              <span class="text-[11px] text-stone-500 dark:text-muted bg-royal-card dark:bg-charcoal px-2 py-0.5 rounded-full border border-royal-border dark:border-gold/15">${filtered.length}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${filtered.map(item => {
+                const isOOS = !!outOfStockMap[item.name];
+                const safeItem = JSON.stringify(item).replace(/"/g, '&quot;');
+                const primaryName = lang === 'mr' ? item.mr : item.name;
+                const secondaryName = lang === 'mr' ? item.name : item.mr;
+                const descText = lang === 'mr' && item.descMr ? item.descMr : item.desc;
+
+                let actionHtml = '';
+                if (isOOS) {
+                  actionHtml = `<div class="mt-2.5 pt-2 border-t border-royal-border/60 dark:border-gold/10 flex items-center justify-between"><span class="text-[11px] font-bold text-red-500 uppercase tracking-wider">${t.outOfStock}</span><button disabled class="px-3 py-1 rounded-xl bg-stone-200 dark:bg-obsidian/50 text-stone-400 text-xs font-semibold cursor-not-allowed">N/A</button></div>`;
+                } else if (item.half && item.full) {
+                  actionHtml = `
+                    <div class="flex items-center gap-1.5 mt-2.5 pt-2.5 border-t border-royal-border/60 dark:border-gold/10">
+                      <button onclick='addToCart(${safeItem}, "Half", ${item.half}, null)' class="flex-1 flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-royal-light dark:bg-obsidian hover:bg-gold/15 border border-royal-border dark:border-gold/30 active:scale-95 transition text-xs">
+                        <span class="text-stone-600 dark:text-muted font-medium">${t.half} ₹${item.half}</span><span class="text-crimson dark:text-gold font-bold">${t.add}</span>
+                      </button>
+                      <button onclick='addToCart(${safeItem}, "Full", ${item.full}, null)' class="flex-1 flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-royal-light dark:bg-obsidian hover:bg-gold/15 border border-royal-border dark:border-gold/30 active:scale-95 transition text-xs">
+                        <span class="text-stone-600 dark:text-muted font-medium">${t.full} ₹${item.full}</span><span class="text-crimson dark:text-gold font-bold">${t.add}</span>
+                      </button>
+                    </div>`;
+                } else {
+                  const eff = getEffectiveItemPrice(item);
+                  if (eff.labelPrice) {
+                    actionHtml = `<div class="flex items-center justify-between mt-2.5 pt-2 border-t border-royal-border/60 dark:border-gold/10"><span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-crimson/15 dark:bg-crimson/40 border border-gold/40 text-crimson dark:text-gold">${eff.labelPrice}</span><button onclick='addToCart(${safeItem}, "", null, "${eff.labelPrice}")' class="px-3.5 py-1.5 rounded-xl bg-gold/15 hover:bg-gold hover:text-obsidian border border-gold/50 text-crimson dark:text-gold text-xs font-bold active:scale-95 transition">${t.add}</button></div>`;
+                  } else {
+                    actionHtml = `<div class="flex items-center justify-between mt-2.5 pt-2 border-t border-royal-border/60 dark:border-gold/10"><span class="text-sm font-bold text-crimson dark:text-gold">₹${eff.price}</span><button onclick='addToCart(${safeItem}, "", ${eff.price}, null)' class="px-3.5 py-1.5 rounded-xl bg-gold/15 hover:bg-gold hover:text-obsidian border border-gold/50 text-crimson dark:text-gold text-xs font-bold active:scale-95 transition">${t.add}</button></div>`;
+                  }
+                }
+
+                return `
+                  <article class="bg-royal-card dark:bg-charcoal/95 border border-royal-border dark:border-gold/15 hover:border-gold/50 rounded-2xl p-3.5 flex flex-col justify-between transition shadow-sm ${isOOS ? 'opacity-65' : ''}">
+                    <div class="flex items-start gap-2.5">
+                      ${dietBadge(item.veg, item.egg)}
+                      <div class="min-w-0 flex-1">
+                        <h4 class="text-sm font-semibold leading-snug ${isOOS ? 'line-through' : ''}">${primaryName}</h4>
+                        <p class="text-xs text-stone-500 dark:text-muted mt-0.5 leading-snug">${secondaryName}</p>
+                        ${descText ? `<p class="text-[11px] text-stone-500 dark:text-cream/65 mt-1 leading-relaxed">${descText}</p>` : ''}
+                      </div>
+                    </div>
+                    ${actionHtml}
+                  </article>`;
+              }).join('')}
+            </div>
+          </section>`;
+      });
+
+      const currCat = MENU_CATEGORIES.find(c => c.id === activeCategory);
+      document.getElementById('activeCategoryHeading').textContent = currCat ? (lang === 'mr' ? currCat.mr : currCat.name) : t.allItems;
+      document.getElementById('itemCountBadge').textContent = `${totalDishesShown} ${totalDishesShown === 1 ? t.dish : t.dishes}`;
+      document.getElementById('menuContainer').innerHTML = totalDishesShown ? html : '';
+      document.getElementById('emptyState').classList.toggle('hidden', totalDishesShown > 0);
+    }
+
+    function renderCartItems() {
+      const t = I18N[lang];
+      const entries = Object.entries(cart);
+      const listEl = document.getElementById('cartItemsList');
+      const noteEl = document.getElementById('cartVariableNote');
+
+      if (entries.length === 0) {
+        listEl.innerHTML = `<div class="text-center py-8 text-stone-500 dark:text-muted text-sm">${t.emptyCart}</div>`;
+        document.getElementById('cartSubtotal').textContent = '₹0';
+        document.getElementById('gstRow').classList.add('hidden');
+        document.getElementById('cartGrandTotal').textContent = '₹0';
+        noteEl.classList.add('hidden');
+        return;
+      }
+
+      listEl.innerHTML = entries.map(([key, entry]) => {
+        const displayName = lang === 'mr' ? entry.mr : entry.name;
+        const priceDisplay = typeof entry.price === 'number' ? `₹${entry.price * entry.qty}` : entry.labelPrice;
+        const unitPrice = typeof entry.price === 'number' ? `₹${entry.price}` : entry.labelPrice;
+        const safeKey = key.replace(/'/g, "\\'");
+        return `
+          <div class="flex items-center justify-between gap-3 bg-royal-light dark:bg-surface/90 border border-royal-border dark:border-gold/15 rounded-2xl p-3">
+            <div class="flex items-start gap-2.5 min-w-0">
+              ${dietBadge(entry.veg, entry.egg)}
+              <div class="min-w-0">
+                <div class="text-sm font-semibold truncate">${displayName} ${entry.variant ? `<span class="text-crimson dark:text-gold text-xs">(${entry.variant})</span>` : ''}</div>
+                <div class="text-[11px] text-stone-500 dark:text-muted">${unitPrice}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <div class="flex items-center bg-royal-card dark:bg-obsidian border border-gold/40 rounded-xl overflow-hidden">
+                <button onclick="updateQty('${safeKey}', -1)" class="w-7 h-7 flex items-center justify-center text-crimson dark:text-gold font-bold">−</button>
+                <span class="w-6 text-center text-xs font-bold">${entry.qty}</span>
+                <button onclick="updateQty('${safeKey}', 1)" class="w-7 h-7 flex items-center justify-center text-crimson dark:text-gold font-bold">+</button>
+              </div>
+              <div class="w-12 text-right text-xs font-bold text-crimson dark:text-gold">${priceDisplay}</div>
+            </div>
+          </div>`;
+      }).join('');
+
+      const { subtotal, gstAmount, grandTotal, hasVariable } = getCartTotals();
+      document.getElementById('cartSubtotal').textContent = `₹${subtotal}`;
+      if (gstPct > 0) {
+        document.getElementById('gstLabel').textContent = `GST (${gstPct}%)`;
+        document.getElementById('cartGstAmount').textContent = `₹${gstAmount}`;
+        document.getElementById('gstRow').classList.remove('hidden');
+      } else {
+        document.getElementById('gstRow').classList.add('hidden');
+      }
+      document.getElementById('cartGrandTotal').textContent = `₹${grandTotal}`;
+      noteEl.textContent = t.variableNote;
+      noteEl.classList.toggle('hidden', !hasVariable);
+    }
+
+    // Order History Modal
+    function renderOrderHistory() {
+      const t = I18N[lang];
+      const list = document.getElementById('historyList');
+      if (!orderHistory.length) {
+        list.innerHTML = `<div class="text-center py-8 text-stone-500 dark:text-muted text-xs">${t.emptyHistory}</div>`;
+        return;
+      }
+      list.innerHTML = orderHistory.slice().reverse().map((ord, revIdx) => {
+        const realIdx = orderHistory.length - 1 - revIdx;
+        const summary = ord.items.map(i => `${i.name}${i.variant ? ' ('+i.variant+')' : ''} ×${i.qty}`).join(', ');
+        return `
+          <div class="bg-royal-light dark:bg-obsidian border border-royal-border dark:border-gold/20 rounded-2xl p-3 text-xs space-y-1.5">
+            <div class="flex items-center justify-between font-bold text-crimson dark:text-gold">
+              <span>${ord.date}</span><span>₹${ord.total}</span>
+            </div>
+            <p class="text-stone-600 dark:text-cream/80 leading-snug">${summary}</p>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-[10px] text-stone-500">${ord.type}${ord.table ? ' • Table ' + ord.table : ''}</span>
+              <button onclick="reorderFromHistory(${realIdx})" class="px-3 py-1 rounded-lg bg-gold text-obsidian text-[10px] font-bold hover:bg-gold-light">${t.reorder}</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function reorderFromHistory(idx) {
+      const ord = orderHistory[idx];
+      if (!ord || !ord.items) return;
+      ord.items.forEach(item => {
+        const key = getCartKey(item.name, item.variant);
+        cart[key] = { ...item };
+      });
+      safeSet(LS_CART, JSON.stringify(cart));
+      updateCartUI();
+      document.getElementById('historyModal').classList.add('hidden');
+      renderCartItems();
+      document.getElementById('cartModal').classList.remove('hidden');
+      showToast(lang === 'mr' ? 'मागील ऑर्डर कार्टमध्ये जोडली!' : 'Past order added to cart!');
+    }
+
+    // Table Selects & QR Code Modal
+    function initTableSelects() {
+      const tableSel = document.getElementById('tableNumberSelect');
+      const qrSel = document.getElementById('qrTableSelect');
+      let opts = '';
+      for (let i = 1; i <= 15; i++) {
+        opts += `<option value="${i}" ${String(i) === (selectedTable || '1') ? 'selected' : ''}>Table ${i}</option>`;
+      }
+      tableSel.innerHTML = opts;
+      qrSel.innerHTML = `<option value="">General Menu (All Tables)</option>${opts}`;
+      tableSel.addEventListener('change', (e) => setActiveTable(e.target.value, true));
+    }
+
+    const qrModal = document.getElementById('qrModal');
+    const qrBaseUrlInput = document.getElementById('qrBaseUrlInput');
+    const qrLocalWarning = document.getElementById('qrLocalWarning');
+
+    function isLocalOrPreviewUrl(url) {
+      return !url || /^(file:|about:|blob:|data:|http:\/\/localhost|http:\/\/127\.0\.0\.1|https?:\/\/[^/]*usercontent|https?:\/\/[^/]*preview)/i.test(url);
+    }
+    function getQrBaseUrl() {
+      const saved = safeGet(LS_QR_BASE_URL);
+      return saved ? saved.trim() : window.location.href.split('?')[0].split('#')[0];
+    }
+
+    function updateQrPreview() {
+      const tbl = document.getElementById('qrTableSelect').value;
+      const baseRaw = qrBaseUrlInput.value.trim() || getQrBaseUrl();
+      const cleanBase = baseRaw.split('?')[0].split('#')[0];
+      const url = tbl ? `${cleanBase}?table=${tbl}` : cleanBase;
+
+      qrLocalWarning.classList.toggle('hidden', !isLocalOrPreviewUrl(cleanBase));
+      document.getElementById('qrLinkPreview').textContent = url;
+
+      const container = document.getElementById('qrCanvasContainer');
+      container.innerHTML = '';
+      if (typeof QRCode !== 'undefined') {
+        try {
+          new QRCode(container, { text: url, width: 164, height: 164, colorDark: '#0f0e0d', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.H });
+        } catch {
+          renderSvgQrFallback(container, tbl);
+        }
+      } else {
+        renderSvgQrFallback(container, tbl);
+      }
+    }
+
+    function renderSvgQrFallback(container, tbl) {
+      container.innerHTML = `<svg width="164" height="164" viewBox="0 0 164 164" xmlns="http://www.w3.org/2000/svg"><rect width="164" height="164" fill="#fff"/><rect x="12" y="12" width="44" height="44" fill="none" stroke="#0f0e0d" stroke-width="8"/><rect x="26" y="26" width="16" height="16" fill="#0f0e0d"/><rect x="108" y="12" width="44" height="44" fill="none" stroke="#0f0e0d" stroke-width="8"/><rect x="122" y="26" width="16" height="16" fill="#0f0e0d"/><rect x="12" y="108" width="44" height="44" fill="none" stroke="#0f0e0d" stroke-width="8"/><rect x="26" y="122" width="16" height="16" fill="#0f0e0d"/><text x="82" y="90" text-anchor="middle" font-size="14" font-weight="bold" fill="#8b1e24">${tbl ? 'TABLE ' + tbl : 'ASWAD'}</text></svg>`;
+    }
+
+    document.getElementById('downloadQrBtn').addEventListener('click', () => {
+      const container = document.getElementById('qrCanvasContainer');
+      const canvas = container.querySelector('canvas');
+      const img = container.querySelector('img');
+      const tbl = document.getElementById('qrTableSelect').value || 'menu';
+      if (canvas) {
+        const link = document.createElement('a');
+        link.download = `hotel-aswad-table-${tbl}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast('QR Downloaded!');
+      } else if (img && img.src) {
+        const link = document.createElement('a');
+        link.download = `hotel-aswad-table-${tbl}.png`;
+        link.href = img.src;
+        link.click();
+        showToast('QR Downloaded!');
+      } else {
+        showToast('QR image ready after live URL loads');
+      }
+    });
+
+    // Admin Mode Logic (PIN: 2402)
+    const adminPinModal = document.getElementById('adminPinModal');
+    const adminPanelModal = document.getElementById('adminPanelModal');
+
+    function updateGstButtonsUI() {
+      document.querySelectorAll('.gst-toggle-btn').forEach(btn => {
+        const active = Number(btn.dataset.gst) === gstPct;
+        btn.className = active
+          ? 'gst-toggle-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-gold bg-gold text-obsidian transition'
+          : 'gst-toggle-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-royal-border dark:border-gold/25 bg-royal-card dark:bg-charcoal transition';
+      });
+    }
+
+    document.querySelectorAll('.gst-toggle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        gstPct = Number(btn.dataset.gst);
+        safeSet(LS_GST, String(gstPct));
+        updateGstButtonsUI();
+        updateCartUI();
+        renderCartItems();
+        showToast(`GST set to ${gstPct}%`);
+      });
+    });
+
+    function openAdminPanel() {
+      document.getElementById('adminTickerInput').value = specialTicker;
+      updateGstButtonsUI();
+      renderAdminApsList();
+      renderAdminStockList('');
+      adminPanelModal.classList.remove('hidden');
+      aswadRefreshDashboard();
+    }
+
+    function renderAdminApsList() {
+      const apsItems = [];
+      MENU_CATEGORIES.forEach(c => c.items.forEach(i => { if (i.apsEditable) apsItems.push(i); }));
+      document.getElementById('adminApsList').innerHTML = apsItems.map(item => {
+        const val = apsRates[item.name] || '';
+        return `
+          <div class="flex items-center justify-between gap-2 bg-royal-light dark:bg-obsidian border border-royal-border dark:border-gold/20 rounded-xl px-3 py-2">
+            <div class="min-w-0"><div class="text-xs font-semibold truncate">${item.name}</div><div class="text-[10px] text-stone-500 dark:text-muted">${item.mr}</div></div>
+            <input type="number" placeholder="APS" value="${val}" onchange="updateApsRate('${item.name.replace(/'/g, "\\'")}', this.value)"
+                   class="w-20 bg-royal-card dark:bg-charcoal border border-gold/40 rounded-lg px-2 py-1 text-xs font-bold text-center outline-none" />
+          </div>`;
+      }).join('');
+    }
+
+    function updateApsRate(name, value) {
+      const num = Number(value);
+      if (num > 0) apsRates[name] = num; else delete apsRates[name];
+      safeSet(LS_APS, JSON.stringify(apsRates));
+      renderTicker(); renderMenu();
+      showToast(`${name}: ${num > 0 ? '₹' + num : 'APS'}`);
+    }
+
+    function renderAdminStockList(query) {
+      const q = (query || '').toLowerCase();
+      const allItems = [];
+      MENU_CATEGORIES.forEach(c => c.items.forEach(i => {
+        if (!q || i.name.toLowerCase().includes(q) || i.mr.toLowerCase().includes(q)) allItems.push(i);
+      }));
+      document.getElementById('adminStockList').innerHTML = allItems.slice(0, 50).map(item => {
+        const isOOS = !!outOfStockMap[item.name];
+        const safeName = item.name.replace(/'/g, "\\'");
+        return `<div class="flex items-center justify-between bg-royal-light dark:bg-obsidian border border-royal-border dark:border-gold/15 rounded-xl px-3 py-2"><span class="text-xs font-medium truncate">${item.name} <span class="text-stone-400">(${item.mr})</span></span><button onclick="toggleStock('${safeName}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold transition ${isOOS ? 'bg-red-600 text-white' : 'bg-emerald-600 text-white'}">${isOOS ? 'Out of Stock' : 'In Stock'}</button></div>`;
+      }).join('');
+    }
+
+    function toggleStock(name) {
+      if (outOfStockMap[name]) delete outOfStockMap[name]; else outOfStockMap[name] = true;
+      safeSet(LS_OOS, JSON.stringify(outOfStockMap));
+      renderAdminStockList(document.getElementById('adminStockSearch').value);
+      renderMenu();
+    }
+
+    // Feedback Local Reviews
+    function renderLocalReviews() {
+      const saved = safeJSON(safeGet(LS_FEEDBACK, '[]'), []);
+      const wrap = document.getElementById('localReviewsWrap');
+      const list = document.getElementById('localReviewsList');
+      if (!saved.length) { wrap.classList.add('hidden'); return; }
+      wrap.classList.remove('hidden');
+      list.innerHTML = saved.slice(-5).reverse().map(r => `
+        <div class="bg-royal-light dark:bg-obsidian border border-royal-border dark:border-gold/15 rounded-xl p-2 text-[11px]">
+          <div class="flex items-center justify-between"><span class="font-bold">${r.name}</span><span class="text-gold">${'★'.repeat(r.stars)}</span></div>
+          ${r.tags && r.tags.length ? `<div class="text-[10px] text-crimson dark:text-gold mt-0.5">${r.tags.join(' • ')}</div>` : ''}
+          <p class="text-stone-500 dark:text-cream/75 mt-0.5">${r.comment}</p>
+        </div>`).join('');
+    }
+
+    // Event Bindings
+    document.getElementById('langToggleBtn').addEventListener('click', () => { lang = lang === 'en' ? 'mr' : 'en'; safeSet(LS_LANG, lang); applyLanguage(); });
+    document.getElementById('themeToggleBtn').addEventListener('click', () => applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark'));
+
+    document.querySelectorAll('.diet-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        dietFilter = btn.dataset.diet;
+        document.querySelectorAll('.diet-btn').forEach(b => {
+          b.className = 'diet-btn flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold transition text-stone-700 dark:text-cream/80 shrink-0';
+        });
+        if (dietFilter === 'all') btn.className = 'diet-btn px-3 py-1 rounded-full text-xs font-semibold transition bg-gold text-obsidian shadow shrink-0';
+        else if (dietFilter === 'veg') btn.className = 'diet-btn flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold transition bg-emerald-600 text-white shadow shrink-0';
+        else if (dietFilter === 'nonveg') btn.className = 'diet-btn flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold transition bg-red-600 text-white shadow shrink-0';
+        else btn.className = 'diet-btn flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold transition bg-amber-500 text-obsidian shadow shrink-0';
+        renderMenu();
+      });
+    });
+
+    document.querySelectorAll('.order-type-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        orderType = btn.dataset.orderType;
+        document.querySelectorAll('.order-type-btn').forEach(b => {
+          const active = b.dataset.orderType === orderType;
+          b.className = active
+            ? 'order-type-btn py-2.5 px-2 rounded-xl text-xs font-semibold border transition bg-gold text-obsidian border-gold'
+            : 'order-type-btn py-2.5 px-2 rounded-xl text-xs font-semibold border transition bg-royal-light dark:bg-surface border-royal-border dark:border-gold/25';
+        });
+        updateOrderTypeLabels();
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !searchQuery);
+      renderMenu();
+    });
+    document.getElementById('clearSearchBtn').addEventListener('click', () => {
+      searchQuery = ''; document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden'); renderMenu();
+    });
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      activeCategory = 'all'; dietFilter = 'all'; searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      document.getElementById('dietAllBtn').click();
+      renderCategoryTabs(); renderMenu();
+    });
+
+    // Modal Controls + Backdrop Close + Escape Key
+    function closeAllModals() {
+      ['cartModal', 'historyModal', 'qrModal', 'adminPinModal', 'adminPanelModal', 'feedbackModal'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.body.style.overflow = '';
+    }
+    document.querySelectorAll('.modal-backdrop').forEach(el => {
+      el.addEventListener('click', (e) => { if (e.target === el) closeAllModals(); });
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAllModals(); });
+
+    document.getElementById('openCartBtn').addEventListener('click', () => { renderCartItems(); document.getElementById('cartModal').classList.remove('hidden'); document.body.style.overflow = 'hidden'; });
+    document.getElementById('closeCartBtn').addEventListener('click', closeAllModals);
+    document.getElementById('clearCartBtn').addEventListener('click', () => { cart = {}; safeRemove(LS_CART); updateCartUI(); renderCartItems(); });
+
+    document.getElementById('openHistoryBtn').addEventListener('click', () => { renderOrderHistory(); document.getElementById('historyModal').classList.remove('hidden'); });
+    document.getElementById('closeHistoryBtn').addEventListener('click', closeAllModals);
+    document.getElementById('clearHistoryBtn').addEventListener('click', () => { orderHistory = []; safeRemove(LS_HISTORY); renderOrderHistory(); showToast('History cleared'); });
+
+    document.getElementById('openQrBtn').addEventListener('click', () => { qrBaseUrlInput.value = getQrBaseUrl(); if (selectedTable) document.getElementById('qrTableSelect').value = selectedTable; updateQrPreview(); qrModal.classList.remove('hidden'); });
+    document.getElementById('switchTableBannerBtn').addEventListener('click', () => { qrBaseUrlInput.value = getQrBaseUrl(); if (selectedTable) document.getElementById('qrTableSelect').value = selectedTable; updateQrPreview(); qrModal.classList.remove('hidden'); });
+    document.getElementById('clearTableBannerBtn').addEventListener('click', clearActiveTable);
+    document.getElementById('closeQrBtn').addEventListener('click', closeAllModals);
+    document.getElementById('qrTableSelect').addEventListener('change', updateQrPreview);
+    qrBaseUrlInput.addEventListener('input', () => {
+      const val = qrBaseUrlInput.value.trim();
+      if (val) safeSet(LS_QR_BASE_URL, val); else safeRemove(LS_QR_BASE_URL);
+      updateQrPreview();
+    });
+    document.getElementById('simulateScanBtn').addEventListener('click', () => { setActiveTable(document.getElementById('qrTableSelect').value || '1', true); closeAllModals(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    document.getElementById('copyQrLinkBtn').addEventListener('click', () => {
+      const temp = document.createElement('textarea'); temp.value = document.getElementById('qrLinkPreview').textContent;
+      document.body.appendChild(temp); temp.select(); document.execCommand('copy'); document.body.removeChild(temp);
+      showToast(I18N[lang].copied);
+    });
+
+    document.getElementById('openAdminBtn').addEventListener('click', () => { document.getElementById('adminPinInput').value = ''; document.getElementById('adminPinError').classList.add('hidden'); adminPinModal.classList.remove('hidden'); });
+    document.getElementById('cancelAdminPinBtn').addEventListener('click', closeAllModals);
+    document.getElementById('submitAdminPinBtn').addEventListener('click', () => {
+      if (document.getElementById('adminPinInput').value.trim() === '2402') { adminPinModal.classList.add('hidden'); openAdminPanel(); }
+      else document.getElementById('adminPinError').classList.remove('hidden');
+    });
+    document.getElementById('closeAdminPanelBtn').addEventListener('click', () => { closeAllModals(); renderMenu(); renderTicker(); });
+    document.getElementById('adminDoneBtn').addEventListener('click', () => { closeAllModals(); renderMenu(); renderTicker(); });
+    document.getElementById('saveTickerBtn').addEventListener('click', () => { specialTicker = document.getElementById('adminTickerInput').value.trim() || DEFAULT_TICKER; safeSet(LS_SPECIAL, specialTicker); renderTicker(); showToast('Ticker Updated!'); });
+    document.getElementById('adminStockSearch').addEventListener('input', (e) => renderAdminStockList(e.target.value));
+    document.getElementById('adminResetAllBtn').addEventListener('click', () => {
+      [LS_SPECIAL, LS_APS, LS_OOS, LS_GST].forEach(safeRemove);
+      specialTicker = DEFAULT_TICKER; apsRates = {}; outOfStockMap = {}; gstPct = 0;
+      openAdminPanel(); renderTicker(); renderMenu(); updateCartUI(); renderCartItems(); showToast('Reset to defaults');
+    });
+    document.getElementById('adminExportBtn').addEventListener('click', () => {
+      const data = JSON.stringify({ specialTicker, apsRates, outOfStockMap, gstPct }, null, 2);
+      const blob = new Blob([data], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'hotel-aswad-settings.json'; a.click();
+      showToast('Settings Exported');
+    });
+
+    document.getElementById('openFeedbackBtn').addEventListener('click', () => { renderLocalReviews(); document.getElementById('feedbackModal').classList.remove('hidden'); });
+    document.getElementById('closeFeedbackBtn').addEventListener('click', closeAllModals);
+    document.querySelectorAll('.star-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedStars = Number(btn.dataset.star);
+        document.querySelectorAll('.star-btn').forEach(s => {
+          s.classList.toggle('text-gold', Number(s.dataset.star) <= selectedStars);
+          s.classList.toggle('text-stone-400', Number(s.dataset.star) > selectedStars);
+        });
+      });
+    });
+    document.querySelectorAll('.fb-tag').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tag = btn.dataset.tag;
+        if (selectedFbTags.includes(tag)) {
+          selectedFbTags = selectedFbTags.filter(t => t !== tag);
+          btn.classList.remove('bg-gold', 'text-obsidian');
+        } else {
+          selectedFbTags.push(tag);
+          btn.classList.add('bg-gold', 'text-obsidian');
+        }
+      });
+    });
+    document.getElementById('submitFeedbackBtn').addEventListener('click', () => {
+      const name = document.getElementById('fbName').value.trim() || 'Guest';
+      const comment = document.getElementById('fbComment').value.trim() || '-';
+      const saved = safeJSON(safeGet(LS_FEEDBACK, '[]'), []);
+      saved.push({ name, stars: selectedStars, tags: [...selectedFbTags], comment, date: new Date().toISOString() });
+      safeSet(LS_FEEDBACK, JSON.stringify(saved));
+      const msg = `⭐ *फीडबॅक - हॉटेल आस्वाद*\n• *नाव:* ${name}\n• *रेटिंग:* ${selectedStars}/5 Stars${selectedFbTags.length ? '\n• *हायलाइट्स:* ' + selectedFbTags.join(', ') : ''}\n• *मत:* ${comment}`;
+      window.open(`https://wa.me/919226521119?text=${encodeURIComponent(msg)}`, '_blank');
+      closeAllModals();
+      showToast('Thank you for your feedback!');
+    });
+
+    // Voice Search
+    const voiceSearchBtn = document.getElementById('voiceSearchBtn');
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    voiceSearchBtn.addEventListener('click', () => {
+      if (!SpeechRecognition) {
+        showToast(lang === 'mr' ? 'तुमच्या ब्राउझरमध्ये व्हॉईस सर्च सपोर्ट नाही' : 'Voice search is not supported in this browser');
+        return;
+      }
+      try {
+        const recognition = new SpeechRecognition();
+        recognition.lang = lang === 'mr' ? 'mr-IN' : 'en-IN';
+        recognition.interimResults = false;
+        voiceSearchBtn.classList.add('mic-listening');
+        recognition.start();
+        recognition.onresult = (e) => {
+          searchQuery = e.results[0][0].transcript;
+          document.getElementById('searchInput').value = searchQuery;
+          document.getElementById('clearSearchBtn').classList.remove('hidden');
+          renderMenu();
+        };
+        recognition.onerror = () => showToast(lang === 'mr' ? 'आवाज ऐकू आला नाही' : 'Could not hear clearly');
+        recognition.onend = () => voiceSearchBtn.classList.remove('mic-listening');
+      } catch {
+        voiceSearchBtn.classList.remove('mic-listening');
+      }
+    });
+
+    // WhatsApp Order Handler (FIXED)
+    document.getElementById('whatsappOrderBtn').addEventListener('click', () => {
+      const entries = Object.values(cart);
+      if (!entries.length) { showToast(I18N[lang].emptyCart); return; }
+
+      const name = document.getElementById('customerName').value.trim() || 'Guest';
+      const detail = document.getElementById('customerDetail').value.trim() || '-';
+      const note = document.getElementById('customerNote').value.trim();
+      const { subtotal, gstAmount, grandTotal, hasVariable } = getCartTotals();
+
+      const activeTbl = selectedTable || document.getElementById('tableNumberSelect').value || '1';
+      const header = orderType === 'Dine-in'
+        ? (lang === 'mr' ? `🙏 *टेबल क्र. ${activeTbl} - नवीन ऑर्डर*\n*हॉटेल आस्वाद (चव मैत्रीची.!)*` : `🙏 *Table No. ${activeTbl} - New Order*\n*Hotel Aswad (Chav Maitrichi.!)*`)
+        : (lang === 'mr' ? '🙏 *नवीन ऑर्डर - हॉटेल आस्वाद (चव मैत्रीची.!)*' : '🙏 *New Order - Hotel Aswad (Chav Maitrichi.!)*');
+
+      const lines = [
+        header,
+        `• *Order Type:* ${orderType}`,
+        orderType === 'Dine-in' ? `• *Table No.:* Table ${activeTbl}` : `• *${orderType === 'Takeaway' ? 'Pickup Time' : 'Address'}:* ${detail}`,
+        `• *Name:* ${name}`,
+        `• *Language:* ${lang === 'mr' ? 'मराठी' : 'English'}`,
+        '',
+        lang === 'mr' ? '*ऑर्डर यादी:*' : '*Order Items:*',
+      ];
+      entries.forEach((entry, idx) => {
+        const vStr = entry.variant ? ` (${entry.variant})` : '';
+        const pStr = typeof entry.price === 'number' ? `₹${entry.price * entry.qty}` : entry.labelPrice;
+        lines.push(`${idx + 1}. ${lang === 'mr' ? entry.mr : entry.name + ' / ' + entry.mr}${vStr} × ${entry.qty} = ${pStr}`);
+      });
+      lines.push('');
+      lines.push(`*Subtotal:* ₹${subtotal}`);
+      if (gstPct > 0) lines.push(`*GST (${gstPct}%):* ₹${gstAmount}`);
+      lines.push(`*Grand Total:* ₹${grandTotal}`);
+      if (hasVariable) lines.push('_(APS / MRP items price to be confirmed)_');
+      if (note) lines.push(`*Instructions:* ${note}`);
+
+      // Save to Order History
+      orderHistory.push({
+        date: new Date().toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }),
+        type: orderType,
+        table: orderType === 'Dine-in' ? activeTbl : '',
+        total: grandTotal,
+        items: entries.map(e => ({ ...e })),
+      });
+      safeSet(LS_HISTORY, JSON.stringify(orderHistory.slice(-20)));
+
+      window.open(`https://wa.me/919226521119?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
+      closeAllModals();
+      setTimeout(() => { renderLocalReviews(); document.getElementById('feedbackModal').classList.remove('hidden'); }, 1200);
+    });
+
+
+    // Hotel Aswad 2.0 local dashboard and portable backup tools
+    function aswadRefreshDashboard() {
+      const orders = Array.isArray(orderHistory) ? orderHistory : [];
+      const sales = orders.reduce((sum, o) => sum + (Number(o.total) || 0), 0);
+      const stockAlerts = Object.values(outOfStockMap || {}).filter(Boolean).length;
+      const put = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+      put('aswadOrderCount', orders.length); put('aswadSales', '₹' + Math.round(sales).toLocaleString('en-IN'));
+      put('aswadAverage', '₹' + (orders.length ? Math.round(sales / orders.length) : 0).toLocaleString('en-IN'));
+      put('aswadStockCount', stockAlerts);
+    }
+    function aswadDownload(name, content, type) {
+      const blob = new Blob([content], {type}); const url = URL.createObjectURL(blob); const a = document.createElement('a');
+      a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    document.getElementById('aswadExportBtn')?.addEventListener('click', () => {
+      const rows = [['Date','Order Type','Table','Total','Items'], ...orderHistory.map(o => [o.date || '', o.type || '', o.table || '', Number(o.total)||0, (o.items||[]).map(i => `${i.name||''} x${i.qty||1}`).join('; ')])];
+      const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g,'""') + '"').join(',')).join('\r\n');
+      aswadDownload('hotel-aswad-orders.csv', '\ufeff' + csv, 'text/csv;charset=utf-8');
+    });
+    document.getElementById('aswadBackupBtn')?.addEventListener('click', () => {
+      const data = {app:'Hotel Aswad',version:'2.0-local',exportedAt:new Date().toISOString(),settings:{gstPct,specialTicker,apsRates,outOfStockMap},orders:orderHistory,cart};
+      aswadDownload('hotel-aswad-backup.json', JSON.stringify(data,null,2), 'application/json');
+    });
+    document.getElementById('aswadRestoreBtn')?.addEventListener('click', () => document.getElementById('aswadRestoreFile')?.click());
+    document.getElementById('aswadRestoreFile')?.addEventListener('change', async e => {
+      const file=e.target.files?.[0]; if(!file) return;
+      try { const data=JSON.parse(await file.text()); if(data.app!=='Hotel Aswad' || !Array.isArray(data.orders)) throw new Error('Invalid backup');
+        if(!confirm('Restore this backup? Current local order/settings data will be replaced.')) return;
+        orderHistory=data.orders; cart=data.cart||{}; const st=data.settings||{}; gstPct=Number(st.gstPct)||0; specialTicker=st.specialTicker||specialTicker; apsRates=st.apsRates||{}; outOfStockMap=st.outOfStockMap||{};
+        safeSet(LS_HISTORY,JSON.stringify(orderHistory)); safeSet(LS_CART,JSON.stringify(cart)); safeSet(LS_GST,String(gstPct)); safeSet(LS_SPECIAL,specialTicker); safeSet(LS_APS,JSON.stringify(apsRates)); safeSet(LS_OOS,JSON.stringify(outOfStockMap));
+        updateGstButtonsUI(); renderTicker(); renderMenu(); updateCartUI(); aswadRefreshDashboard(); showToast('Backup restored');
+      } catch(err) { alert('Backup file could not be restored. Please choose a valid Hotel Aswad backup.'); } finally { e.target.value=''; }
+    });
+
+    // Boot App
+    applyTheme(safeGet(LS_THEME, 'dark'));
+    initTableSelects();
+    const detectedTable = parseTableFromUrl();
+    if (detectedTable) setActiveTable(detectedTable, true);
+    window.addEventListener('hashchange', () => {
+      const ht = parseTableFromUrl();
+      if (ht) setActiveTable(ht, true);
+    });
+    updateCartUI();
+    renderTicker();
+    applyLanguage();
+  </script>
+</body>
+</html>
